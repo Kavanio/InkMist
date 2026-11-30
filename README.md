@@ -25,6 +25,20 @@
    ```
 2. 在 VS Code 扩展面板右上角点击 `...` -> **从 VSIX 安装...**，选中生成的 `jetmist-theme-0.1.0.vsix`。
 
+## 推荐配合配置（开启 6 级彩虹层级竖线）
+
+本主题已内置 6 级彩虹括号与彩虹层级竖线配色，在 VS Code 的用户 `settings.json` 中加入以下配置即可获得完整的彩色层级竖线与当前层级高亮效果：
+
+```json
+{
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": true,
+  "editor.guides.bracketPairsHorizontal": "active",
+  "editor.guides.highlightActiveBracketPair": true,
+  "editor.guides.indentation": false
+}
+```
+
 ## 本地开发与实时预览
 
 1. 用 VS Code 打开本项目文件夹。

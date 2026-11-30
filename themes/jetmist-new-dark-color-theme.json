@@ -117,18 +117,30 @@
     "editor.lineHighlightBackground": "#2d313c",
     "editor.lineHighlightBorder": "#00000000",
     "editorWhitespace.foreground": "#3b404d",
-    "editorIndentGuide.background1": "#333844",
-    "editorIndentGuide.activeBackground1": "#555d70",
+    "editorIndentGuide.background1": "#2f3440",
+    "editorIndentGuide.activeBackground1": "#4c5366",
     "editorRuler.foreground": "#333844",
-    "editorBracketMatch.background": "#3b475988",
-    "editorBracketMatch.border": "#61afef88",
-    "editorBracketHighlight.foreground1": "#61afef",
-    "editorBracketHighlight.foreground2": "#e5c07b",
-    "editorBracketHighlight.foreground3": "#c382db",
-    "editorBracketHighlight.foreground4": "#56b6c2",
-    "editorBracketHighlight.foreground5": "#98c379",
+    "editorBracketMatch.background": "#45557388",
+    "editorBracketMatch.border": "#61afefaa",
+    "editorBracketHighlight.foreground1": "#e5c07b",
+    "editorBracketHighlight.foreground2": "#27bda4",
+    "editorBracketHighlight.foreground3": "#61afef",
+    "editorBracketHighlight.foreground4": "#c382db",
+    "editorBracketHighlight.foreground5": "#e59b63",
     "editorBracketHighlight.foreground6": "#df717a",
-    "editorBracketHighlight.unexpectedBracket.foreground": "#df717a",
+    "editorBracketHighlight.unexpectedBracket.foreground": "#f75464",
+    "editorBracketPairGuide.background1": "#e5c07b5c",
+    "editorBracketPairGuide.background2": "#27bda45c",
+    "editorBracketPairGuide.background3": "#61afef5c",
+    "editorBracketPairGuide.background4": "#c382db5c",
+    "editorBracketPairGuide.background5": "#e59b635c",
+    "editorBracketPairGuide.background6": "#df717a5c",
+    "editorBracketPairGuide.activeBackground1": "#e5c07bf2",
+    "editorBracketPairGuide.activeBackground2": "#27bda4f2",
+    "editorBracketPairGuide.activeBackground3": "#61afeff2",
+    "editorBracketPairGuide.activeBackground4": "#c382dbf2",
+    "editorBracketPairGuide.activeBackground5": "#e59b63f2",
+    "editorBracketPairGuide.activeBackground6": "#df717af2",
 
     "editorCodeLens.foreground": "#6e7687",
     "editorInlayHint.background": "#363a44",
@@ -254,9 +266,9 @@
     "decorator": "#e5c07b",
     "macro": "#c382db",
     "variable": "#d4dae6",
-    "variable.readonly": "#d4dae6",
-    "variable.defaultLibrary": "#61afef",
-    "parameter": "#d8be82",
+    "variable.readonly": "#e5c07b",
+    "variable.defaultLibrary": "#e5c07b",
+    "parameter": "#e2a586",
     "property": "#df717a",
     "property.readonly": "#df717a",
     "enumMember": "#d59e6a",
@@ -354,15 +366,26 @@
       }
     },
     {
-      "name": "Numbers & Constants",
+      "name": "Numbers",
       "scope": [
         "constant.numeric",
-        "constant.character",
-        "variable.other.constant",
-        "support.constant"
+        "constant.character"
       ],
       "settings": {
         "foreground": "#d59e6a"
+      }
+    },
+    {
+      "name": "Const Variables & Object References",
+      "scope": [
+        "variable.other.constant",
+        "variable.other.object",
+        "support.constant",
+        "support.class.console",
+        "support.variable.object"
+      ],
+      "settings": {
+        "foreground": "#e5c07b"
       }
     },
     {
@@ -440,7 +463,7 @@
         "variable.parameter"
       ],
       "settings": {
-        "foreground": "#d8be82"
+        "foreground": "#e2a586"
       }
     },
     {
@@ -466,7 +489,7 @@
         "meta.attribute.directive.control.vue source.ts.embedded.html.vue variable.other.object"
       ],
       "settings": {
-        "foreground": "#df717a"
+        "foreground": "#e5c07b"
       }
     },
     {

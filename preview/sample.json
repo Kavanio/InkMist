@@ -1,0 +1,22 @@
+{
+  "theme": "JetMist New Dark",
+  "chart": {
+    "xAxis": {
+      "boundaryGap": false,
+      "splitLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "rgba(31, 99, 163, .2)",
+          "dash": {
+            "pattern": [4, 8],
+            "cap": "round"
+          }
+        }
+      },
+      "axisLabel": {
+        "color": "#72b7fd",
+        "fontWeight": "bold"
+      }
+    }
+  }
+}

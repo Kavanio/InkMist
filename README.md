@@ -41,12 +41,18 @@
 
 ## 本地开发与实时预览
 
-1. 用 VS Code 打开本项目文件夹。
-2. 启动调试预览窗口：
-   - **macOS**：按 **`Fn + F5`**，或点左侧「运行和调试」图标 -> 点击左上角绿色播放按钮 **`预览主题 (Launch Theme)`**。
-   - **Windows / Linux**：直接按 **`F5`**。
-3. 在弹出的新窗口里按 `Cmd + K` 再按 `Cmd + T`，可在 **JetMist New Dark** 与 **JetMist Darcula** 之间实时切换对比。
-4. 在原窗口修改 `themes/` 下的对应 JSON 并保存，新窗口颜色会**实时更新**。
+1. **推荐方式（最稳、不会闪退）**：在终端执行非调试预览命令，会自动弹出独立预览窗口并加载当前主题：
+   ```bash
+   pnpm run preview
+   ```
+   > 如本机第三方扩展冲突，可改用纯净模式 `pnpm run preview:clean`。
+2. **长期自用 + 真实项目预览（一次链接，永久生效）**：
+   ```bash
+   pnpm run link:local
+   ```
+   执行后在任意 VS Code 窗口按 `Cmd + Shift + P` 运行 `Developer: Reload Window`，即可在你的真实项目里直接选用 **JetMist New Dark**（随时可用 `pnpm run unlink:local` 取消链接）。
+3. **如通过 VS Code 菜单预览**：请优先点击顶部菜单 **运行 (Run) -> 以非调试模式运行 (Start Without Debugging)**，避免调试器挂接扩展宿主进程时触发意外断连关窗。
+4. 在预览窗口里按 `Cmd + K` 再按 `Cmd + T`，可在 **JetMist New Dark** 与 **JetMist Darcula** 之间实时切换对比；修改 `themes/` 下的 JSON 并保存，颜色会**实时更新**。
 5. 修改完成后运行格式校验：
    ```bash
    pnpm run validate

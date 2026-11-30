@@ -2,10 +2,20 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "预览主题 (Launch Theme)",
+      "name": "预览主题 (建议用「以非调试模式运行」)",
       "type": "extensionHost",
       "request": "launch",
       "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}",
+        "${workspaceFolder}/preview"
+      ]
+    },
+    {
+      "name": "预览主题 - 纯净防闪退 (禁用其他扩展)",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--disable-extensions",
         "--extensionDevelopmentPath=${workspaceFolder}",
         "${workspaceFolder}/preview"
       ]

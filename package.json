@@ -50,6 +50,10 @@
   },
   "scripts": {
     "validate": "node scripts/validate-theme.mjs",
+    "preview": "pnpm run validate && node scripts/preview.mjs",
+    "preview:clean": "pnpm run validate && node scripts/preview.mjs --clean",
+    "link:local": "pnpm run validate && node scripts/link-local.mjs link",
+    "unlink:local": "node scripts/link-local.mjs unlink",
     "package": "pnpm run validate && pnpm dlx @vscode/vsce package",
     "publish:vscode": "pnpm run validate && pnpm dlx @vscode/vsce publish",
     "publish:ovsx": "pnpm run validate && pnpm dlx ovsx publish"

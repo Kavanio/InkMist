@@ -8,7 +8,7 @@
 
 | 主题名 | 风格灵感 | 配色特点 |
 | --- | --- | --- |
-| **JetMist New Dark** | JetBrains New UI（2023+） | 深炭灰编辑区 `#1e1f22` + 面板 `#2b2d30`，暖橙关键字、天蓝函数、橄榄绿字符串、柔紫字段 |
+| **JetMist New Dark** | JetBrains Islands × One Dark | 深炭外框 `#1e1e24` + 暗蓝灰编辑区 `#282c34`，青绿 Vue 组件标签、珊瑚红对象属性与 HTML 标签、暖橙指令属性、抹茶绿字符串、雾紫关键字、天蓝函数 |
 | **JetMist Darcula** | 经典 IntelliJ Darcula | 暖深灰编辑区 `#2b2b2b` + 面板 `#3c3f41`，经典橙关键字、金黄函数、钢蓝数字、经典紫字段 |
 
 ## 安装方式

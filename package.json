@@ -1,7 +1,7 @@
 {
-  "name": "mist-dark-theme",
-  "displayName": "Mist Dark Theme",
-  "description": "一款柔和、低饱和、长时间编码也不刺眼的深色 VS Code 主题（支持 VS Code / Cursor 等编辑器）。",
+  "name": "jetmist-theme",
+  "displayName": "JetMist Theme",
+  "description": "灵感源自 JetBrains New UI Dark 与经典 Darcula 的柔和深色主题（支持 VS Code / Cursor 等编辑器）。",
   "version": "0.1.0",
   "publisher": "butvan",
   "license": "MIT",
@@ -15,29 +15,36 @@
     "theme",
     "color-theme",
     "dark",
-    "soft",
-    "eye-care",
-    "minimal",
-    "mist"
+    "jetbrains",
+    "intellij",
+    "darcula",
+    "new-ui",
+    "idea",
+    "eye-care"
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/butvan/mist-dark-theme.git"
+    "url": "https://github.com/butvan/jetmist-theme.git"
   },
   "bugs": {
-    "url": "https://github.com/butvan/mist-dark-theme/issues"
+    "url": "https://github.com/butvan/jetmist-theme/issues"
   },
-  "homepage": "https://github.com/butvan/mist-dark-theme#readme",
+  "homepage": "https://github.com/butvan/jetmist-theme#readme",
   "galleryBanner": {
-    "color": "#181b22",
+    "color": "#1e1f22",
     "theme": "dark"
   },
   "contributes": {
     "themes": [
       {
-        "label": "Mist Dark",
+        "label": "JetMist New Dark",
         "uiTheme": "vs-dark",
-        "path": "./themes/mist-dark-color-theme.json"
+        "path": "./themes/jetmist-new-dark-color-theme.json"
+      },
+      {
+        "label": "JetMist Darcula",
+        "uiTheme": "vs-dark",
+        "path": "./themes/jetmist-darcula-color-theme.json"
       }
     ]
   },

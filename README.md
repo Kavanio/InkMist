@@ -1,40 +1,44 @@
-# Mist Dark Theme
+# JetMist Theme
 
-一款柔和、低饱和、长时间编码也不刺眼的深色 VS Code 主题，同时支持 **VS Code**、**Cursor** 等兼容编辑器。
+一款灵感源自 **JetBrains New UI Dark** 与 **经典 Darcula** 的深色 VS Code 主题，兼顾高辨识度与长时间编码的护眼体验，支持 **VS Code**、**Cursor** 等兼容编辑器。
 
-> 💡 提示：发布到插件市场前，建议将预览截图保存到 `assets/preview.png` 并在此处插入 `![Mist Dark Preview](assets/preview.png)`。
+> 💡 提示：发布到插件市场前，建议将预览截图保存到 `assets/preview.png` 并在此处插入 `![JetMist Preview](assets/preview.png)`。
 
-## 配色特点
+## 内置两套主题变体
 
-- **柔和冷灰蓝基底**：主编辑区 `#1e222b`，侧边栏 `#181b22`，层次分明且避免纯黑高反差带来的视觉疲劳。
-- **低饱和粉彩语法色**：关键字雾紫、函数柔蓝、字符串鼠尾草绿、数字暖杏橙，阅读代码时一眼区分结构。
-- **完整生态覆盖**：支持语义高亮（`semanticHighlighting`）、彩虹括号、Git 变更标记与终端 ANSI 16 色。
+| 主题名 | 风格灵感 | 配色特点 |
+| --- | --- | --- |
+| **JetMist New Dark** | JetBrains New UI（2023+） | 深炭灰编辑区 `#1e1f22` + 面板 `#2b2d30`，暖橙关键字、天蓝函数、橄榄绿字符串、柔紫字段 |
+| **JetMist Darcula** | 经典 IntelliJ Darcula | 暖深灰编辑区 `#2b2b2b` + 面板 `#3c3f41`，经典橙关键字、金黄函数、钢蓝数字、经典紫字段 |
 
 ## 安装方式
 
 ### 方式 1：插件市场安装（发布后可用）
 1. 打开 VS Code / Cursor 左侧 **扩展（Extensions）** 面板。
-2. 搜索 `Mist Dark Theme` 并点击 **安装**。
-3. 按 `Cmd + K` 再按 `Cmd + T`（Windows/Linux 为 `Ctrl + K` `Ctrl + T`），选择 **Mist Dark**。
+2. 搜索 `JetMist Theme` 并点击 **安装**。
+3. 按 `Cmd + K` 再按 `Cmd + T`（Windows/Linux 为 `Ctrl + K` `Ctrl + T`），选择 **JetMist New Dark** 或 **JetMist Darcula**。
 
 ### 方式 2：使用 `.vsix` 安装包安装（本地自用 / GitHub Releases）
 1. 在项目根目录执行打包命令生成 `.vsix` 文件：
    ```bash
    pnpm run package
    ```
-2. 在 VS Code 扩展面板右上角点击 `...` -> **从 VSIX 安装...**，选中生成的 `mist-dark-theme-0.1.0.vsix`。
+2. 在 VS Code 扩展面板右上角点击 `...` -> **从 VSIX 安装...**，选中生成的 `jetmist-theme-0.1.0.vsix`。
 
 ## 本地开发与实时预览
 
 1. 用 VS Code 打开本项目文件夹。
-2. 直接按 **`F5`**，会弹出一个「扩展开发宿主」新窗口并自动打开 `preview/` 预览目录。
-3. 在原窗口修改 `themes/mist-dark-color-theme.json` 并保存，新窗口颜色会**实时更新**。
-4. 修改完成后运行格式校验：
+2. 启动调试预览窗口：
+   - **macOS**：按 **`Fn + F5`**，或点左侧「运行和调试」图标 -> 点击左上角绿色播放按钮 **`预览主题 (Launch Theme)`**。
+   - **Windows / Linux**：直接按 **`F5`**。
+3. 在弹出的新窗口里按 `Cmd + K` 再按 `Cmd + T`，可在 **JetMist New Dark** 与 **JetMist Darcula** 之间实时切换对比。
+4. 在原窗口修改 `themes/` 下的对应 JSON 并保存，新窗口颜色会**实时更新**。
+5. 修改完成后运行格式校验：
    ```bash
    pnpm run validate
    ```
 
-更多自定义调色与改名说明，请查看 [自定义调色指南](docs/CUSTOMIZE.md)。
+更多自定义调色、改名与开源发布步骤，请查看 [自定义调色指南](docs/CUSTOMIZE.md)。
 
 ## 开源协议
 

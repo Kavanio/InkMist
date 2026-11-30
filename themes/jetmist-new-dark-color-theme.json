@@ -104,9 +104,13 @@
     "editorCursor.foreground": "#61afef",
     "editor.selectionBackground": "#364663",
     "editor.inactiveSelectionBackground": "#313a4a",
-    "editor.selectionHighlightBackground": "#3e485c66",
-    "editor.wordHighlightBackground": "#3b465977",
-    "editor.wordHighlightStrongBackground": "#48567077",
+    "editor.selectionHighlightBackground": "#3e4e6b77",
+    "editor.selectionHighlightBorder": "#61afef55",
+    "editor.wordHighlightBackground": "#3b507599",
+    "editor.wordHighlightBorder": "#61afef77",
+    "editor.wordHighlightStrongBackground": "#4e3f6e99",
+    "editor.wordHighlightStrongBorder": "#c382db88",
+    "editorUnnecessaryCode.opacity": "#00000066",
     "editor.findMatchBackground": "#4b6951aa",
     "editor.findMatchHighlightBackground": "#61afef33",
     "editor.findMatchBorder": "#98c379",
@@ -249,9 +253,10 @@
     "method": "#61afef",
     "decorator": "#e5c07b",
     "macro": "#c382db",
-    "variable": "#bcc2cf",
-    "variable.readonly": "#bcc2cf",
-    "parameter": "#bcc2cf",
+    "variable": "#d4dae6",
+    "variable.readonly": "#d4dae6",
+    "variable.defaultLibrary": "#61afef",
+    "parameter": "#d8be82",
     "property": "#df717a",
     "property.readonly": "#df717a",
     "enumMember": "#d59e6a",
@@ -420,14 +425,48 @@
       }
     },
     {
-      "name": "Variables & Parameters",
+      "name": "Imported Identifiers",
       "scope": [
-        "variable",
-        "variable.other.readwrite",
+        "variable.other.readwrite.alias",
+        "meta.import variable.other.readwrite"
+      ],
+      "settings": {
+        "foreground": "#61afef"
+      }
+    },
+    {
+      "name": "Function Parameters",
+      "scope": [
         "variable.parameter"
       ],
       "settings": {
-        "foreground": "#bcc2cf"
+        "foreground": "#d8be82"
+      }
+    },
+    {
+      "name": "Variables",
+      "scope": [
+        "variable",
+        "variable.other.readwrite"
+      ],
+      "settings": {
+        "foreground": "#d4dae6"
+      }
+    },
+    {
+      "name": "Vue Template Embedded Expressions (Referenced Variables)",
+      "scope": [
+        "expression.embedded.vue variable.other.readwrite",
+        "expression.embedded.vue variable.other.object",
+        "expression.embedded.vue variable.other.constant",
+        "meta.attribute.directive.vue source.ts.embedded.html.vue variable.other.readwrite",
+        "meta.attribute.directive.vue source.ts.embedded.html.vue variable.other.object",
+        "meta.attribute.directive.vue source.ts.embedded.html.vue variable.other.constant",
+        "meta.attribute.directive.control.vue source.ts.embedded.html.vue variable.other.readwrite",
+        "meta.attribute.directive.control.vue source.ts.embedded.html.vue variable.other.object"
+      ],
+      "settings": {
+        "foreground": "#df717a"
       }
     },
     {
@@ -441,23 +480,26 @@
       }
     },
     {
-      "name": "Vue SFC Blocks & Custom Components (Teal)",
+      "name": "Vue SFC Blocks, Custom Components & Brackets (#27BDA4)",
       "scope": [
-        "entity.name.tag.template.html",
-        "entity.name.tag.script.html",
-        "entity.name.tag.style.html",
-        "support.class.component",
-        "entity.name.tag.custom",
-        "meta.tag.custom entity.name.tag",
-        "meta.tag.custom punctuation.definition.tag",
-        "text.html.vue meta.tag.other.unrecognized.html.derivative entity.name.tag",
-        "text.html.vue meta.tag.other.unrecognized.html.derivative punctuation.definition.tag",
-        "source.vue entity.name.tag.template",
-        "source.vue entity.name.tag.script",
-        "source.vue entity.name.tag.style"
+        "entity.name.tag.html.vue",
+        "entity.name.tag.template.html.vue",
+        "entity.name.tag.script.html.vue",
+        "entity.name.tag.style.html.vue",
+        "punctuation.definition.tag.begin.html.vue",
+        "punctuation.definition.tag.end.html.vue",
+        "self-closing-tag entity.name.tag",
+        "self-closing-tag punctuation.definition.tag",
+        "meta.tag.custom.start.html entity.name.tag.html",
+        "meta.tag.custom.start.html punctuation.definition.tag.begin.html",
+        "meta.tag.custom.start.html punctuation.definition.tag.end.html",
+        "meta.tag.custom.end.html entity.name.tag.html",
+        "meta.tag.custom.end.html punctuation.definition.tag.begin.html",
+        "meta.tag.custom.end.html punctuation.definition.tag.end.html",
+        "support.class.component"
       ],
       "settings": {
-        "foreground": "#56b6c2"
+        "foreground": "#27bda4"
       }
     },
     {
@@ -465,13 +507,35 @@
       "scope": [
         "entity.other.attribute-name",
         "entity.other.attribute-name.html",
+        "entity.other.attribute-name.html.vue",
         "entity.other.attribute-name.vue",
+        "meta.attribute.directive.control.vue keyword.control.conditional.vue",
+        "meta.attribute.directive.control.vue keyword.control.loop.vue",
         "punctuation.attribute-shorthand.bind.html.vue",
         "punctuation.attribute-shorthand.event.html.vue",
         "punctuation.attribute-shorthand.slot.html.vue"
       ],
       "settings": {
         "foreground": "#d59e6a"
+      }
+    },
+    {
+      "name": "Vue Attribute Equals & Expression Quotes",
+      "scope": [
+        "punctuation.separator.key-value.html.vue"
+      ],
+      "settings": {
+        "foreground": "#9da5b4"
+      }
+    },
+    {
+      "name": "Vue Directive String Quotes",
+      "scope": [
+        "punctuation.definition.string.begin.html.vue",
+        "punctuation.definition.string.end.html.vue"
+      ],
+      "settings": {
+        "foreground": "#98c379"
       }
     },
     {

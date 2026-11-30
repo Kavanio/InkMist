@@ -562,44 +562,139 @@
       }
     },
     {
-      "name": "CSS Selectors",
+      "name": "CSS / SCSS Comments",
       "scope": [
+        "comment.block.css",
+        "comment.block.scss",
+        "comment.line.scss",
+        "comment.block.less",
+        "comment.line.less",
+        "punctuation.definition.comment.css",
+        "punctuation.definition.comment.scss"
+      ],
+      "settings": {
+        "foreground": "#6a9955",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "CSS / SCSS Selectors",
+      "scope": [
+        "entity.name.tag.css",
+        "entity.name.tag.wildcard.css",
+        "entity.name.tag.wildcard.scss",
+        "entity.name.tag.reference.scss",
+        "entity.name.tag.custom.css",
+        "entity.name.tag.custom.scss",
         "entity.other.attribute-name.class.css",
         "entity.other.attribute-name.id.css",
-        "entity.other.attribute-name.pseudo-class.css"
+        "entity.other.attribute-name.pseudo-class.css",
+        "entity.other.attribute-name.pseudo-element.css",
+        "entity.other.attribute-name.css",
+        "entity.other.attribute-name.scss",
+        "punctuation.definition.entity.css"
       ],
       "settings": {
-        "foreground": "#d59e6a"
+        "foreground": "#d7ba7d"
       }
     },
     {
-      "name": "CSS Tag Selectors",
-      "scope": [
-        "entity.name.tag.css"
-      ],
-      "settings": {
-        "foreground": "#df717a"
-      }
-    },
-    {
-      "name": "CSS Property Names",
+      "name": "CSS / SCSS Property Names & Variables",
       "scope": [
         "support.type.property-name.css",
-        "meta.property-name.css"
+        "support.type.vendored.property-name.css",
+        "support.type.property-name.media.css",
+        "meta.property-name.css",
+        "meta.property-name.scss",
+        "meta.property-name.less",
+        "variable.css",
+        "variable.argument.css",
+        "variable.scss",
+        "variable.other.less",
+        "support.type.map.key.scss"
       ],
       "settings": {
-        "foreground": "#bcc2cf"
+        "foreground": "#9cdcfe"
       }
     },
     {
-      "name": "CSS Property Values & Units",
+      "name": "CSS / SCSS Values, Hex Colors & Strings",
       "scope": [
+        "constant.other.color.rgb-value.hex.css",
+        "constant.other.color",
+        "punctuation.definition.constant.css",
+        "support.constant.color.w3c-standard-color-name.css",
+        "support.constant.color.w3c-extended-color-name.css",
+        "support.constant.color.current.css",
         "support.constant.property-value.css",
-        "support.constant.color.css",
-        "keyword.other.unit.css"
+        "support.constant.vendored.property-value.css",
+        "support.constant.font-name.css",
+        "support.constant.media.css",
+        "source.css string",
+        "source.css.scss string",
+        "source.css.less string",
+        "string.quoted.single.css",
+        "string.quoted.double.css",
+        "string.quoted.single.scss",
+        "string.quoted.double.scss",
+        "string.unquoted.attribute-value.css",
+        "string.unquoted.attribute-value.scss"
       ],
       "settings": {
-        "foreground": "#d59e6a"
+        "foreground": "#ce9178"
+      }
+    },
+    {
+      "name": "CSS / SCSS Numbers & Units",
+      "scope": [
+        "constant.numeric.css",
+        "constant.numeric.scss",
+        "constant.numeric.less",
+        "keyword.other.unit",
+        "keyword.other.unit.css",
+        "keyword.other.unit.percentage.css",
+        "keyword.other.unit.scss",
+        "source.css constant.numeric",
+        "source.css.scss constant.numeric",
+        "source.css.less constant.numeric",
+        "source.css keyword.other.unit",
+        "source.css.scss keyword.other.unit",
+        "source.css.less keyword.other.unit"
+      ],
+      "settings": {
+        "foreground": "#b5cea8"
+      }
+    },
+    {
+      "name": "CSS / SCSS Functions (var / rgb / calc / cubic-bezier)",
+      "scope": [
+        "support.function.misc.css",
+        "support.function.misc.scss",
+        "support.function.calc.css",
+        "support.function.custom.css",
+        "support.function.gradient.css",
+        "support.function.timing-function.css",
+        "support.function.transform.css",
+        "support.function.url.css",
+        "source.css support.function",
+        "source.css.scss support.function",
+        "source.css.less support.function",
+        "entity.name.function.scss"
+      ],
+      "settings": {
+        "foreground": "#dcdcaa"
+      }
+    },
+    {
+      "name": "CSS / SCSS At-Rules & Important",
+      "scope": [
+        "keyword.control.at-rule",
+        "keyword.other.important.css",
+        "keyword.other.important.scss",
+        "punctuation.definition.keyword.scss"
+      ],
+      "settings": {
+        "foreground": "#c586c0"
       }
     },
     {

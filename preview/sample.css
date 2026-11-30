@@ -1,0 +1,20 @@
+/* Mist Dark 主题预览样例（CSS） */
+:root {
+  --bg-editor: #1e222b;
+  --fg-primary: #d8dee9;
+  --accent-blue: #7aa2f7;
+}
+
+.card-container {
+  display: grid;
+  gap: 16px;
+  padding: 20px 24px;
+  background-color: var(--bg-editor);
+  color: var(--fg-primary);
+  border: 1px solid #2d3343;
+  border-radius: 12px;
+}
+
+.card-container:hover {
+  border-color: var(--accent-blue);
+}

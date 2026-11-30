@@ -1,0 +1,50 @@
+{
+  "name": "mist-dark-theme",
+  "displayName": "Mist Dark Theme",
+  "description": "一款柔和、低饱和、长时间编码也不刺眼的深色 VS Code 主题（支持 VS Code / Cursor 等编辑器）。",
+  "version": "0.1.0",
+  "publisher": "butvan",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "color-theme",
+    "dark",
+    "soft",
+    "eye-care",
+    "minimal",
+    "mist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/butvan/mist-dark-theme.git"
+  },
+  "bugs": {
+    "url": "https://github.com/butvan/mist-dark-theme/issues"
+  },
+  "homepage": "https://github.com/butvan/mist-dark-theme#readme",
+  "galleryBanner": {
+    "color": "#181b22",
+    "theme": "dark"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "Mist Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/mist-dark-color-theme.json"
+      }
+    ]
+  },
+  "scripts": {
+    "validate": "node scripts/validate-theme.mjs",
+    "package": "pnpm run validate && pnpm dlx @vscode/vsce package",
+    "publish:vscode": "pnpm run validate && pnpm dlx @vscode/vsce publish",
+    "publish:ovsx": "pnpm run validate && pnpm dlx ovsx publish"
+  }
+}

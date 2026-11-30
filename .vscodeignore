@@ -1,0 +1,10 @@
+.vscode/**
+.vscode-test/**
+.git/**
+.gitignore
+preview/**
+scripts/**
+docs/**
+*.vsix
+node_modules/**
+.DS_Store

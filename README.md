@@ -33,7 +33,7 @@
 {
   "editor.bracketPairColorization.enabled": true,
   "editor.guides.bracketPairs": true,
-  "editor.guides.bracketPairsHorizontal": "active",
+  "editor.guides.bracketPairsHorizontal": false,
   "editor.guides.highlightActiveBracketPair": true,
   "editor.guides.indentation": false
 }

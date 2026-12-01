@@ -4,7 +4,7 @@
 
 **InkMist** 将柔和低饱和的深灰蓝工作台、清透粉彩的语法高亮，以及一套原创**手绘极简线条文件图标**融为一体，在长时间编码中兼顾高辨识度与护眼舒适感。
 
-> 💡 提示：发布到插件市场前，建议将预览截图保存到 `assets/preview.png` 并在此处插入 `![InkMist Preview](assets/preview.png)`。
+![InkMist 主题总览](assets/preview-template.jpg)
 
 ## ✨ 核心亮点
 
@@ -12,6 +12,29 @@
 - ✏️ **原创手绘风文件图标**：内置 **InkMist Sketch**（柔和淡彩手绘）与 **InkMist Sketch Mono**（纯单色线稿，自适应明暗背景），覆盖 100+ 种语言、配置文件与语义化目录角标。
 - 🌈 **深层目录与代码清晰引导**：内置 6 级彩虹括号与层级竖线配色、所在层高亮文件树竖线与父目录吸顶栏，并提供一键命令快速启用完整彩虹文件树引导。
 - ⚡ **开箱即用**：同一扩展同时提供颜色主题与文件图标主题，支持 VS Code、Cursor 等兼容编辑器。
+
+## 📸 效果预览（Preview）
+
+### 1. Vue `<template>` 模板与手绘文件图标体系
+- **直观区分标签类型**：`<section>` / `<header>` / `<button>` 等原生 HTML 标签呈**珊瑚红**，`<InkBadge>` / `<SketchCard>` / `<Transition>` 等 Vue 组件标签呈**青碧绿**，指令（`v-model.trim`、`v-if`、`v-for`、`@click.stop.prevent`、`#header`）呈**暖杏橙/青色**，复杂模板结构一眼分清。
+- **左侧手绘文件树**：手绘线条文件夹搭配类别淡彩与右下角镂空角标（`api`、`assets`、`components`、`router`、`store`、`views` 等），兼具手绘松弛感与秒级定位能力。
+
+![Vue 模板与手绘文件图标](assets/preview-template.jpg)
+
+### 2. TypeScript 类型系统与注释层次
+- `type` / `interface` / `defineProps` / `defineEmits` / `defineModel` 采用柔紫关键字 + 琥珀金类型标识，JSDoc 注释呈护眼**豆沙绿**，类型定义与业务代码层次分明。
+
+![TypeScript 类型与 JSDoc 注释](assets/preview-script-ts.jpg)
+
+### 3. 响应式逻辑、正则与计算属性高亮
+- `ref` / `reactive` / `computed` 函数调用为**晴空蓝**，对象键名与属性为**珊瑚红**，字符串与模板字面量为**抹茶绿**，正则与操作符为**清透青**，长时间阅读不刺眼。
+
+![Script 逻辑与语义高亮](assets/preview-script-logic.jpg)
+
+### 4. 6 级彩虹嵌套引导线与 SCSS 样式高亮
+- 多层嵌套括号自动呈现 **6 级彩虹括号与层级竖线**（当前作用域高亮），搭配顶部吸顶滚动上下文栏；`<style lang="scss" scoped>` 中 `$变量`、`@mixin`、`v-bind()` 与色值预览气泡清透协调。
+
+![6 级彩虹引导线与 SCSS 样式](assets/preview-scss.jpg)
 
 ## 内置颜色主题变体
 

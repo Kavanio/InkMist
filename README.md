@@ -11,6 +11,20 @@
 | **JetMist New Dark** | JetBrains Islands × One Dark | 深炭外框 `#1e1e24` + 暗蓝灰编辑区 `#282c34`，青绿 Vue 组件标签、珊瑚红对象属性与 HTML 标签、暖橙指令属性、抹茶绿字符串、雾紫关键字、天蓝函数 |
 | **JetMist Darcula** | 经典 IntelliJ Darcula | 暖深灰编辑区 `#2b2b2b` + 面板 `#3c3f41`，经典橙关键字、金黄函数、钢蓝数字、经典紫字段 |
 
+## 内置两套手绘极简文件图标（File Icon Themes）
+
+插件同时集成手绘极简线条风格的文件图标主题（覆盖 87 种常见文件、开发语言、配置文件与语义文件夹）：
+
+| 图标主题名 | 风格特点 | 适用场景 |
+| --- | --- | --- |
+| **JetMist Sketch Icons** | 手绘极简线条 + 柔和微彩点缀 | 配合 JetMist 深色主题，兼顾手绘松弛感与文件类型一眼辨识 |
+| **JetMist Sketch Mono** | 纯单色手绘极简线稿（自动适配深/浅背景） | 追求极简纯白/墨黑手绘线稿质感、统一视觉秩序 |
+
+### 启用图标主题
+1. 按 `Cmd + Shift + P`（Windows/Linux 为 `Ctrl + Shift + P`），输入并执行 **Preferences: File Icon Theme**。
+2. 选择 **JetMist Sketch Icons** 或 **JetMist Sketch Mono** 即可立即生效。
+3. 如需二次微调图标颜色或补充文件映射，可编辑 [build-icons.mjs](scripts/build-icons.mjs) 后运行 `pnpm run build:icons`。
+
 ## 安装方式
 
 ### 方式 1：插件市场安装（发布后可用）

@@ -14,6 +14,8 @@
   "keywords": [
     "theme",
     "color-theme",
+    "icon-theme",
+    "file-icon-theme",
     "dark",
     "jetbrains",
     "intellij",
@@ -46,9 +48,22 @@
         "uiTheme": "vs-dark",
         "path": "./themes/jetmist-darcula-color-theme.json"
       }
+    ],
+    "iconThemes": [
+      {
+        "id": "jetmist-sketch-icons",
+        "label": "JetMist Sketch Icons",
+        "path": "./icons/jetmist-sketch-icon-theme.json"
+      },
+      {
+        "id": "jetmist-sketch-mono-icons",
+        "label": "JetMist Sketch Mono",
+        "path": "./icons/jetmist-sketch-mono-icon-theme.json"
+      }
     ]
   },
   "scripts": {
+    "build:icons": "node scripts/build-icons.mjs",
     "validate": "node scripts/validate-theme.mjs",
     "preview": "pnpm run validate && node scripts/preview.mjs",
     "preview:clean": "pnpm run validate && node scripts/preview.mjs --clean",

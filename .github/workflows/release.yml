@@ -1,0 +1,42 @@
+name: Release VSIX
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate themes and icons
+        run: node scripts/validate-theme.mjs
+
+      - name: Package VSIX
+        run: npx --yes @vscode/vsce package
+
+      - name: Create GitHub Release with VSIX
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VSIX_FILE=$(ls -1 *.vsix | head -n 1)
+          printf '%s\n' \
+            "### InkMist ${GITHUB_REF_NAME}" \
+            "" \
+            "- **English**: Download \`${VSIX_FILE}\` below and install it in VS Code / Cursor via **Extensions -> ... -> Install from VSIX...**." \
+            "- **简体中文**：下载下方 \`${VSIX_FILE}\` 文件，在 VS Code / Cursor 扩展面板右上角点击 \`...\` -> **从 VSIX 安装...** 即可直接使用。" \
+            > release-notes.md
+          gh release create "${GITHUB_REF_NAME}" "${VSIX_FILE}" \
+            --title "InkMist ${GITHUB_REF_NAME}" \
+            --notes-file release-notes.md

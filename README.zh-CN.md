@@ -77,16 +77,10 @@
    ```
 2. 在 VS Code 扩展面板右上角点击 `...` -> **从 VSIX 安装...**，选中生成的 `inkmist-theme-0.1.0.vsix`。
 
-## 推荐配合配置（一键应用文件树与 6 级彩虹竖线）
+## 🌈 启用彩虹括号与层级引导配置
 
-本插件已内置 **文件树所在层级竖线高亮 + 父目录吸顶条配色 + 代码区 6 级彩虹括号竖线**，并提供一键配置命令：
-
-1. 按 `Cmd + Shift + P`（Windows/Linux 为 `Ctrl + Shift + P`）执行 **InkMist: 一键应用文件树与彩虹引导配置**。
-2. 在弹窗中选择其一：
-   - **原生优化（零额外扩展）**：自动配置 `workbench.tree.indent: 14`、常驻竖线、开启父目录吸顶（`workbench.tree.enableStickyScroll`）、禁用单目录折叠（`explorer.compactFolders: false`）以及 6 级彩虹括号竖线。
-   - **完整增强（左侧文件树 6 级彩虹竖线 + 微圆角行高亮）**：除原生配置外，同步写入 `custom-ui-style.stylesheet`，搭配轻量扩展 **Custom UI Style**（`subframe7536.custom-ui-style`）即可让左侧资源管理器每一层竖线呈现 6 色循环彩虹引导线（可随时运行 **InkMist: 恢复默认文件树与样式配置** 一键还原）。
-
-如需手动写入原生配置，也可复制以下片段到 `settings.json`：
+### 方式 1：手动写入用户设置 `settings.json`（核心 5 行）
+按 `Cmd + Shift + P`（Windows/Linux 为 `Ctrl + Shift + P`），输入并打开 **Preferences: Open User Settings (JSON)**，将以下 5 行加入你的用户设置中保存，即可开启 6 级彩虹括号与垂直引导线：
 
 ```json
 {
@@ -94,13 +88,24 @@
   "editor.guides.bracketPairs": true,
   "editor.guides.bracketPairsHorizontal": false,
   "editor.guides.highlightActiveBracketPair": true,
-  "editor.guides.indentation": false,
-  "workbench.tree.indent": 14,
-  "workbench.tree.renderIndentGuides": "always",
-  "workbench.tree.enableStickyScroll": true,
-  "explorer.compactFolders": false
+  "editor.guides.indentation": false
 }
 ```
+
+> 可选：深层文件树推荐布局配置（加大缩进 + 常驻竖线 + 父目录吸顶）：
+> ```json
+> {
+>   "workbench.tree.indent": 14,
+>   "workbench.tree.renderIndentGuides": "always",
+>   "workbench.tree.enableStickyScroll": true,
+>   "explorer.compactFolders": false
+> }
+> ```
+
+### 方式 2：使用插件内置命令一键应用
+按 `Cmd + Shift + P`（Windows/Linux 为 `Ctrl + Shift + P`）执行 **InkMist: 一键应用文件树与彩虹引导配置**，在弹窗中选择：
+- **原生优化（零额外扩展）**：自动写入上述彩虹括号与文件树全部推荐配置。
+- **完整增强（左侧文件树 6 级彩虹竖线 + 微圆角行高亮）**：除原生配置外，同步写入 `custom-ui-style.stylesheet`，搭配轻量扩展 **Custom UI Style**（`subframe7536.custom-ui-style`）即可让左侧资源管理器每一层竖线呈现 6 色循环彩虹引导线（可随时运行 **InkMist: 恢复默认文件树与样式配置** 一键还原）。
 
 ## 本地开发与实时预览
 

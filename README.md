@@ -74,16 +74,10 @@ pnpm run package
 ```
 Then install the generated `inkmist-theme-0.1.0.vsix` via **Install from VSIX...**.
 
-## 🌈 Recommended Settings (One-Click Command)
+## 🌈 Enable Rainbow Brackets & Tree Guides
 
-InkMist includes built-in commands to configure optimal Explorer indentation, sticky folder headers, and 6-level rainbow guides:
-
-1. Press `Cmd + Shift + P` (`Ctrl + Shift + P` on Windows/Linux) and run **InkMist: 一键应用文件树与彩虹引导配置**.
-2. Choose one of the two modes:
-   - **Native Optimization (Zero Extra Extensions)**: Configures `workbench.tree.indent: 14`, always-visible indent guides, sticky scroll, `explorer.compactFolders: false`, and 6-level editor bracket pair guides.
-   - **Full Rainbow Explorer Guides**: Also merges 6-level rainbow Explorer indent guide CSS and rounded selection rows into `custom-ui-style.stylesheet` (works with **Custom UI Style** `subframe7536.custom-ui-style`). Run **InkMist: 恢复默认文件树与样式配置** anytime to revert.
-
-Manual `settings.json` snippet (native mode):
+### Method 1: Manual Setup in `settings.json` (Essential 5 Lines)
+Press `Cmd + Shift + P` (`Ctrl + Shift + P` on Windows/Linux), open **Preferences: Open User Settings (JSON)**, and add these 5 lines to enable 6-level rainbow brackets and vertical guides:
 
 ```json
 {
@@ -91,13 +85,24 @@ Manual `settings.json` snippet (native mode):
   "editor.guides.bracketPairs": true,
   "editor.guides.bracketPairsHorizontal": false,
   "editor.guides.highlightActiveBracketPair": true,
-  "editor.guides.indentation": false,
-  "workbench.tree.indent": 14,
-  "workbench.tree.renderIndentGuides": "always",
-  "workbench.tree.enableStickyScroll": true,
-  "explorer.compactFolders": false
+  "editor.guides.indentation": false
 }
 ```
+
+> Optional Explorer tree layout settings (recommended for deep folder structures):
+> ```json
+> {
+>   "workbench.tree.indent": 14,
+>   "workbench.tree.renderIndentGuides": "always",
+>   "workbench.tree.enableStickyScroll": true,
+>   "explorer.compactFolders": false
+> }
+> ```
+
+### Method 2: One-Click Built-In Command
+Press `Cmd + Shift + P` (`Ctrl + Shift + P` on Windows/Linux) and run **InkMist: 一键应用文件树与彩虹引导配置**, then pick:
+- **Native Optimization (Zero Extra Extensions)**: Writes all 9 recommended settings above automatically.
+- **Full Rainbow Explorer Guides**: Also merges 6-level rainbow Explorer vertical guide CSS and rounded selection rows into `custom-ui-style.stylesheet` (requires **Custom UI Style** `subframe7536.custom-ui-style`). Run **InkMist: 恢复默认文件树与样式配置** anytime to revert.
 
 ## 🛠️ Local Development & Preview
 

@@ -5,17 +5,16 @@ const rootDir = process.cwd();
 const iconsDir = path.join(rootDir, 'icons');
 
 /**
- * 主题调色板：
- * - color: 微彩手绘风（主线采用手绘柔白/主题低饱和亮色，兼顾手绘质感与类型辨识度）
- * - monoDark: 纯单色手绘风（适配深色背景的温润手绘线稿）
- * - monoLight: 纯单色手绘风（适配浅色背景的墨黑手绘线稿，还原参考图质感）
+ * 调色板：
+ * - color: 微彩手绘风（柔和低饱和色相，保持 1.28 轻盈手绘描边与留白）
+ * - monoDark: 纯单色手绘风（深色背景柔白墨线）
+ * - monoLight: 纯单色手绘风（浅色背景墨黑墨线）
  */
 const PALETTES = {
   color: {
     ink: '#dce3f0',
-    muted: '#99a4ba',
-    folder: '#94a8cc',
-    folderFill: '#94a8cc16',
+    muted: '#95a1b8',
+    folder: '#9bb0d4',
     accentBlue: '#6cb6ff',
     accentGreen: '#a5d678',
     accentTeal: '#5fd4b3',
@@ -25,348 +24,334 @@ const PALETTES = {
     accentPink: '#f08da8',
     accentPurple: '#d48cff',
     accentCyan: '#73d6e6',
-    shadow: '#dce3f026',
   },
   monoDark: {
-    ink: '#dbe2ee',
-    muted: '#98a3b8',
-    folder: '#b7c2d6',
-    folderFill: '#dbe2ee12',
-    accentBlue: '#dbe2ee',
-    accentGreen: '#dbe2ee',
-    accentTeal: '#dbe2ee',
-    accentOrange: '#dbe2ee',
-    accentYellow: '#dbe2ee',
-    accentCoral: '#dbe2ee',
-    accentPink: '#dbe2ee',
-    accentPurple: '#dbe2ee',
-    accentCyan: '#dbe2ee',
-    shadow: '#dbe2ee24',
+    ink: '#dce3ef',
+    muted: '#9ba6bc',
+    folder: '#cbd4e6',
+    accentBlue: '#dce3ef',
+    accentGreen: '#dce3ef',
+    accentTeal: '#dce3ef',
+    accentOrange: '#dce3ef',
+    accentYellow: '#dce3ef',
+    accentCoral: '#dce3ef',
+    accentPink: '#dce3ef',
+    accentPurple: '#dce3ef',
+    accentCyan: '#dce3ef',
   },
   monoLight: {
-    ink: '#1d2026',
-    muted: '#555d6e',
-    folder: '#262a33',
-    folderFill: '#1d202610',
-    accentBlue: '#1d2026',
-    accentGreen: '#1d2026',
-    accentTeal: '#1d2026',
-    accentOrange: '#1d2026',
-    accentYellow: '#1d2026',
-    accentCoral: '#1d2026',
-    accentPink: '#1d2026',
-    accentPurple: '#1d2026',
-    accentCyan: '#1d2026',
-    shadow: '#1d202626',
+    ink: '#1e2128',
+    muted: '#525a6b',
+    folder: '#1e2128',
+    accentBlue: '#1e2128',
+    accentGreen: '#1e2128',
+    accentTeal: '#1e2128',
+    accentOrange: '#1e2128',
+    accentYellow: '#1e2128',
+    accentCoral: '#1e2128',
+    accentPink: '#1e2128',
+    accentPurple: '#1e2128',
+    accentCyan: '#1e2128',
   },
 };
 
 function svgWrap(body) {
   return [
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-linecap="round" stroke-linejoin="round">',
-    body,
+    '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">',
+    body.trim(),
     '</svg>',
     '',
   ].join('\n');
 }
 
 /**
- * 基础手绘纸张轮廓（带微小手绘弧度、右上折角与断点细节）
+ * 基础手绘文档纸张（24x24 舒展比例、有机微弧、无多余填色）
  */
-function sketchPageBase(p, color = p.ink, extra = '') {
+function sketchPage(stroke, inner = '') {
   return `
-  <path d="M6.2 3.6 Q10.2 3.3 13.7 3.7 L17.9 7.8 Q18.2 13.5 17.8 19.8 Q17.7 20.6 16.9 20.7 Q11.5 21 6.4 20.6 Q5.6 20.5 5.6 19.6 Q5.4 11.8 5.7 4.4 Q5.7 3.6 6.2 3.6 Z" stroke="${color}" stroke-width="1.65" fill="${p.folderFill}"/>
-  <path d="M13.5 3.8 Q13.4 6.2 13.7 7.7 Q15.3 8 17.8 7.9" stroke="${color}" stroke-width="1.5"/>
-  ${extra}`;
+  <path d="M5.2 2.4C8.9 2.1 12.1 2.2 14.5 2.5C15.1 2.6 18.8 6.4 19 7C19.4 11.4 19.3 17.8 18.8 20.6C18.6 21.6 17.7 21.8 16.5 21.9C12.8 22.2 7.8 22.1 5.4 21.7C4.5 21.5 4.4 20.4 4.3 19.2C4.1 13.7 4.2 6.8 4.4 3.5C4.5 2.7 4.7 2.4 5.2 2.4Z" stroke="${stroke}" stroke-width="1.28"/>
+  <path d="M14.3 2.6C14.1 4.7 14.2 6.4 14.6 7C15.4 7.3 17.2 7.3 18.8 7.1" stroke="${stroke}" stroke-width="1.18"/>
+  ${inner}`;
 }
 
 /**
- * 参考图左上角同款手绘文件夹轮廓（圆润有机曲线 + 顶部横折线）
+ * 基于参考 SVG 的手绘文件夹（关闭态 / 展开叠层态）
  */
-function sketchFolderBase(p, { open = false, badge = '', stroke = p.folder } = {}) {
+function sketchFolder(stroke, { open = false, badge = '' } = {}) {
   if (!open) {
     return `
-    <path d="M3.4 7.4 Q3.4 5.3 5.5 5.3 L8.7 5.3 Q9.9 5.3 10.6 6.4 L11.1 7.1 Q11.5 7.6 12.4 7.6 L18.4 7.5 Q20.5 7.5 20.6 9.8 Q20.8 13.8 20.4 17.3 Q20.2 19.2 18.1 19.3 Q11.8 19.6 5.6 19.3 Q3.5 19.2 3.4 17.1 Q3.2 12.2 3.4 7.4 Z" stroke="${stroke}" stroke-width="1.65" fill="${p.folderFill}"/>
-    <path d="M3.6 10.2 Q11.8 9.9 20.4 10.1" stroke="${stroke}" stroke-width="1.45"/>
-    ${badge}`;
+  <path d="M22.8967 9.8179C22.8809 9.4548 22.8696 9.0916 22.8696 8.8495C22.8696 6.4284 21.8855 5.46 18.9329 5.46C15.98 5.46 9.0908 7.3969 8.5985 4.0073C8.4137 2.7161 4.3685 3.0389 3.6776 3.0389C1.3159 3.0389 1.2174 4.9758 1.2174 5.9442C1.1702 6.8319 1.1173 8.0021 1.0758 9.3337C0.9729 12.6022 0.937 16.597 1.2174 18.5339C1.7093 21.9234 16.9646 20.955 20.4094 20.4708C23.4878 20.0672 23.029 13.0461 22.8967 9.8179ZM1.0758 9.3337C8.1942 9.3337 22.5242 9.4144 22.8967 9.8179" stroke="${stroke}" stroke-width="1.28"/>
+  ${badge}`;
   }
   return `
-  <path d="M3.4 7.4 Q3.4 5.4 5.4 5.4 L8.6 5.4 Q9.8 5.4 10.5 6.4 L11.1 7.2 L17.9 7.2 Q19.7 7.2 19.8 9.1 L19.8 10.5" stroke="${stroke}" stroke-width="1.6"/>
-  <path d="M3.5 17.5 Q3.3 12.8 3.4 7.5" stroke="${stroke}" stroke-width="1.6"/>
-  <path d="M4.6 11.4 Q12.8 11 21.1 11.3 Q21.5 11.4 21.3 12.3 L19.9 18.1 Q19.5 19.3 18 19.3 Q11.4 19.6 5.2 19.3 Q3.8 19.2 3.7 17.8 L4.1 12.5" stroke="${stroke}" stroke-width="1.65" fill="${p.folderFill}"/>
+  <path d="M22.9108 8.0727C22.8975 7.7095 22.8878 7.427 22.8878 7.1849C22.8878 5.0463 22.0396 4.1989 19.4946 4.1989C16.9497 4.1989 11.0119 5.8937 10.5878 2.8673C10.4285 1.7375 6.9417 2.0199 6.3465 2.0199C4.3108 2.0199 4.226 3.755 4.226 4.6024C4.1853 5.4095 4.1397 6.4586 4.1042 7.6288C4.015 10.5341 3.9843 14.085 4.226 15.8202C4.6501 18.8465 17.7983 17.9588 20.7673 17.5553C23.4204 17.1518 23.025 10.9376 22.9108 8.0727ZM4.1042 7.6288C10.2392 7.6288 22.59 7.7095 22.9108 8.0727M17.7732 21.5501C14.8042 21.9939 1.656 22.8413 1.2319 19.815C0.9902 18.0798 0.9559 10.4131 1.0447 7.5077" stroke="${stroke}" stroke-width="1.28"/>
   ${badge}`;
 }
 
 /**
- * 手绘徽标圆点 / 小标签辅助
+ * 极简克制的文件夹微标记（仅保留 1-2 笔舒展线条，避免小尺寸拥挤）
  */
-function folderBadgeIcon(type, p) {
+function folderTinyGlyph(type, p, open = false) {
+  const dy = open ? -1.4 : 0;
+  const dx = open ? 1.5 : 0;
+  const shift = (d) => (dx || dy ? `<g transform="translate(${dx} ${dy})">${d}</g>` : d);
+
   switch (type) {
     case 'src':
-      return `<path d="M10.4 13.5 L8.6 15.1 L10.4 16.7 M14.2 13.5 L16 15.1 L14.2 16.7" stroke="${p.accentBlue}" stroke-width="1.55"/>`;
+      return shift(`<path d="M9.6 13.1L7.3 14.9L9.6 16.7M14.4 13.1L16.7 14.9L14.4 16.7" stroke="${p.accentBlue}" stroke-width="1.22"/>`);
     case 'components':
-      return `<path d="M10 13.2 Q11.4 12.9 12.3 13.4 Q12.5 14.5 12.2 15.5 Q10.9 15.7 10 15.4 Q9.8 14.2 10 13.2 Z M13.7 14.5 Q15 14.3 15.9 14.6 Q16.1 15.8 15.8 16.8 Q14.6 17 13.7 16.7 Z" stroke="${p.accentTeal}" stroke-width="1.4"/>`;
+      return shift(`<path d="M9.2 13.3C10.5 12.6 11.7 13.6 11.2 14.9C10.8 16 9.3 15.9 9 14.7C8.9 14.1 9 13.5 9.2 13.3ZM13.3 14.7C14.4 14.1 15.6 14.9 15.1 16.2C14.7 17.2 13.3 17.1 13.1 15.9Z" stroke="${p.accentTeal}" stroke-width="1.15"/>`);
     case 'views':
-      return `<path d="M8.9 13.3 Q12.4 13 15.8 13.3 Q16.1 15.1 15.8 16.9 Q12.3 17.2 8.9 16.9 Q8.6 15.1 8.9 13.3 Z M9.1 14.5 L15.6 14.5" stroke="${p.accentPurple}" stroke-width="1.4"/>`;
+      return shift(`<path d="M8.5 13.3C10.9 13 13.8 13 15.8 13.3C16.1 14.6 16 15.9 15.7 16.8C13.6 17.2 10.6 17.2 8.6 16.8C8.3 15.8 8.3 14.3 8.5 13.3ZM8.7 14.6L15.6 14.6" stroke="${p.accentPurple}" stroke-width="1.15"/>`);
     case 'api':
-      return `<path d="M8.8 15.4 L16 12.9 L13.4 17.2 L12.3 15.3 Z" stroke="${p.accentGreen}" stroke-width="1.45"/>`;
+      return shift(`<path d="M8.2 15.2L16.1 12.6L13.5 17.4L12.1 15.1Z" stroke="${p.accentGreen}" stroke-width="1.18"/>`);
     case 'utils':
-      return `<path d="M9.4 16.8 L14.5 12.9 M13.8 12.6 Q15.3 12.3 15.7 13.4 Q15.1 14.4 13.9 13.8" stroke="${p.accentOrange}" stroke-width="1.5"/>`;
+      return shift(`<path d="M9.1 17.1L14.3 12.8M13.6 12.5C14.9 12 16 12.9 15.4 14C14.9 14.6 14.1 14.3 13.7 13.8" stroke="${p.accentOrange}" stroke-width="1.2"/>`);
     case 'assets':
-      return `<path d="M9.1 16.7 L11.4 14.2 L13.1 15.7 L14.5 14.4 L15.8 16.7 Z" stroke="${p.accentPink}" stroke-width="1.45"/><circle cx="14.3" cy="13" r="0.8" fill="${p.accentYellow}"/>`;
+      return shift(`<path d="M8.4 16.9L11.1 14L13 15.8L14.5 14.2L16.1 16.9" stroke="${p.accentPink}" stroke-width="1.18"/><circle cx="14.7" cy="12.7" r="0.65" stroke="${p.accentYellow}" stroke-width="1.1"/>`);
     case 'styles':
-      return `<path d="M9.3 15.5 Q10.8 12.7 12.5 15.2 Q14.1 17.3 15.6 14.2" stroke="${p.accentBlue}" stroke-width="1.55"/>`;
+      return shift(`<path d="M8.5 15.4C10.1 12.4 11.7 12.6 12.3 15C12.9 17.3 14.5 17.2 16 13.9" stroke="${p.accentBlue}" stroke-width="1.25"/>`);
     case 'hooks':
-      return `<path d="M13.6 12.7 Q14.5 15.8 12.2 16.9 Q9.9 17.3 9.7 15.2 Q9.8 14 11 13.9" stroke="${p.accentCyan}" stroke-width="1.5"/>`;
+      return shift(`<path d="M13.8 12.4C14.6 15.6 12.7 17.4 10.4 16.9C8.9 16.5 8.8 14.4 10.3 14.1" stroke="${p.accentCyan}" stroke-width="1.22"/>`);
     case 'store':
-      return `<ellipse cx="12.4" cy="13.5" rx="3" ry="1.1" stroke="${p.accentYellow}" stroke-width="1.4"/><path d="M9.4 13.7 L9.5 16.3 Q12.4 17.4 15.3 16.3 L15.4 13.7" stroke="${p.accentYellow}" stroke-width="1.4"/>`;
+      return shift(`<path d="M8.8 13.4C10.5 12.6 13.8 12.6 15.4 13.4C15.5 14.6 15.4 15.8 15.2 16.7C13.4 17.5 10.7 17.5 8.9 16.7C8.7 15.8 8.7 14.4 8.8 13.4ZM9 14.7C10.9 15.3 13.4 15.3 15.2 14.7" stroke="${p.accentYellow}" stroke-width="1.15"/>`);
     case 'router':
-      return `<path d="M9.2 16.4 L11.8 13.6 L15.5 13.6 M14 12.4 L15.6 13.6 L14 14.9" stroke="${p.accentTeal}" stroke-width="1.45"/>`;
+      return shift(`<path d="M8.5 16.6C10 14.2 12.3 13.6 15.6 13.6M13.9 12.3L15.7 13.6L13.9 14.9" stroke="${p.accentTeal}" stroke-width="1.2"/>`);
     case 'test':
-      return `<path d="M11.2 12.6 L13.8 12.6 M11.8 12.7 L10.2 16.6 Q12.5 17.2 14.8 16.6 L13.2 12.7" stroke="${p.accentGreen}" stroke-width="1.45"/>`;
+      return shift(`<path d="M10.7 12.4L13.6 12.4M11.3 12.5L9.5 16.7C11.1 17.4 13.3 17.4 14.8 16.7L13 12.5" stroke="${p.accentGreen}" stroke-width="1.18"/>`);
     case 'docs':
-      return `<path d="M9.5 13.4 Q11.5 13.1 12.4 13.7 Q13.5 13.1 15.4 13.4 L15.4 16.7 Q13.5 16.4 12.4 17 Q11.4 16.4 9.5 16.7 Z M12.4 13.8 L12.4 16.9" stroke="${p.accentBlue}" stroke-width="1.4"/>`;
+      return shift(`<path d="M8.9 13.1C10.3 12.8 11.4 13.1 12.1 13.7C12.9 13.1 14 12.8 15.4 13.1L15.3 16.8C13.9 16.5 12.8 16.8 12.1 17.3C11.4 16.8 10.3 16.5 8.9 16.8ZM12.1 13.8L12.1 17.2" stroke="${p.accentBlue}" stroke-width="1.15"/>`);
     case 'scripts':
-      return `<path d="M9.5 13.6 L11.5 15 L9.5 16.4 M12.4 16.5 L15.2 16.5" stroke="${p.accentOrange}" stroke-width="1.5"/>`;
+      return shift(`<path d="M8.8 13.4L11.2 15L8.8 16.6M12.4 16.6L15.5 16.6" stroke="${p.accentOrange}" stroke-width="1.22"/>`);
     case 'config':
-      return `<circle cx="12.4" cy="14.9" r="1.6" stroke="${p.muted}" stroke-width="1.45"/><path d="M12.4 12.5 L12.4 13.2 M12.4 16.6 L12.4 17.3 M10 14.9 L10.7 14.9 M14.1 14.9 L14.8 14.9" stroke="${p.muted}" stroke-width="1.4"/>`;
+      return shift(`<circle cx="12.1" cy="14.9" r="1.7" stroke="${p.muted}" stroke-width="1.15"/><path d="M12.1 12.3L12.1 13.1M12.1 16.7L12.1 17.5M9.5 14.9L10.3 14.9M13.9 14.9L14.7 14.9" stroke="${p.muted}" stroke-width="1.15"/>`);
     case 'dist':
-      return `<path d="M9.5 14 L12.4 12.7 L15.3 14 L15.3 16.4 L12.4 17.4 L9.5 16.4 Z M9.7 14.1 L12.4 15.2 L15.1 14.1 M12.4 15.2 L12.4 17.3" stroke="${p.muted}" stroke-width="1.35"/>`;
+      return shift(`<path d="M9.1 13.8L12.1 12.4L15.1 13.8L15 16.4L12.1 17.6L9.2 16.4ZM9.3 13.9L12.1 15.1L14.9 13.9" stroke="${p.muted}" stroke-width="1.15"/>`);
     case 'node':
-      return `<path d="M12.4 12.5 L15.1 13.9 L15.1 16.3 L12.4 17.5 L9.7 16.3 L9.7 13.9 Z" stroke="${p.accentGreen}" stroke-width="1.45"/>`;
+      return shift(`<path d="M12.1 12.3L15.1 13.8L15 16.4L12.1 17.7L9.2 16.4L9.1 13.8Z" stroke="${p.accentGreen}" stroke-width="1.18"/>`);
     case 'git':
-      return `<circle cx="10.4" cy="13.5" r="0.9" stroke="${p.accentCoral}" stroke-width="1.4"/><circle cx="10.4" cy="16.6" r="0.9" stroke="${p.accentCoral}" stroke-width="1.4"/><circle cx="14.5" cy="15" r="0.9" stroke="${p.accentCoral}" stroke-width="1.4"/><path d="M10.4 14.4 L10.4 15.7 M11.2 13.9 Q13.1 14.1 13.7 14.8" stroke="${p.accentCoral}" stroke-width="1.35"/>`;
+      return shift(`<circle cx="10.1" cy="13.2" r="0.85" stroke="${p.accentCoral}" stroke-width="1.15"/><circle cx="10.1" cy="16.8" r="0.85" stroke="${p.accentCoral}" stroke-width="1.15"/><circle cx="14.6" cy="14.9" r="0.85" stroke="${p.accentCoral}" stroke-width="1.15"/><path d="M10.1 14.1L10.1 15.9M10.9 13.6C12.5 13.8 13.3 14.3 13.8 14.7" stroke="${p.accentCoral}" stroke-width="1.12"/>`);
     default:
       return '';
   }
 }
 
 /**
- * 全部 SVG 图标构建表
+ * 全部手绘极简线条图标定义（24x24 舒展画布，stroke-width 1.25~1.35，纯线条 fill="none"）
  */
 function buildIconSvgs(p) {
   const icons = {
-    // 默认文件 & 文档
-    file: sketchPageBase(
-      p,
+    // 基础文档
+    file: sketchPage(
       p.ink,
-      `<path d="M8.5 11.4 Q11.8 11.2 15.1 11.5 M8.5 14.3 Q11.2 14.2 13.8 14.3 M8.5 17.1 L11.8 17.1" stroke="${p.muted}" stroke-width="1.5"/>`
+      `<path d="M7.6 11.4C10.3 11.2 13.4 11.3 15.6 11.5M7.6 14.6C9.9 14.5 11.8 14.5 13.6 14.6M7.6 17.8L11.2 17.7" stroke="${p.muted}" stroke-width="1.2"/>`
     ),
-    text: sketchPageBase(
-      p,
+    text: sketchPage(
       p.ink,
-      `<path d="M8.4 11.2 L15.2 11.2 M8.4 13.8 L15.2 13.8 M8.4 16.4 L13.4 16.4" stroke="${p.ink}" stroke-width="1.5"/>`
+      `<path d="M7.6 11.2C10.5 11 13.7 11.1 15.8 11.2M7.6 14.2C10.4 14 13.6 14.1 15.6 14.2M7.6 17.2C9.8 17.1 11.8 17.1 13.4 17.2" stroke="${p.ink}" stroke-width="1.2"/>`
     ),
-    log: sketchPageBase(
-      p,
+    log: sketchPage(
       p.muted,
-      `<path d="M8.4 11.4 L10 11.4 M11.5 11.4 L15.2 11.4 M8.4 14.1 L10 14.1 M11.5 14.1 L14.6 14.1 M8.4 16.8 L10 16.8 M11.5 16.8 L15.1 16.8" stroke="${p.accentOrange}" stroke-width="1.45"/>`
+      `<path d="M7.6 11.4L9.2 11.4M11.1 11.4L15.6 11.4M7.6 14.5L9.2 14.5M11.1 14.5L14.8 14.5M7.6 17.6L9.2 17.6M11.1 17.6L15.3 17.6" stroke="${p.accentOrange}" stroke-width="1.2"/>`
     ),
 
-    // 默认文件夹 & 根文件夹（参考图同款手绘房子）
-    folder: sketchFolderBase(p, { open: false }),
-    'folder-open': sketchFolderBase(p, { open: true }),
+    // 默认文件夹 & 根项目房子文件夹
+    folder: sketchFolder(p.folder, { open: false }),
+    'folder-open': sketchFolder(p.folder, { open: true }),
     'folder-root': `
-      <path d="M5.4 10.8 L11.8 4.4 L18.5 10.6 L18.4 18.8 Q12 19.2 5.5 18.8 Z" stroke="${p.ink}" stroke-width="1.65" fill="${p.folderFill}"/>
-      <path d="M5.5 10.7 L11.8 4.4 L15.2 7.8 L15.2 18.8 L18.4 18.8 L18.5 10.6 Z" fill="${p.shadow}"/>
-      <path d="M11.8 4.4 L18.5 10.6 L15.2 10.7 Z" fill="${p.accentBlue}"/>
-      <path d="M15.3 18.9 Q18.8 19.1 20.6 18.4" stroke="${p.ink}" stroke-width="1.5"/>`,
+  <path d="M3.2 11.4C6.1 8.4 9.5 5.1 12.1 3.1C14.7 5.2 18.2 8.5 21 11.2" stroke="${p.ink}" stroke-width="1.32"/>
+  <path d="M5.1 10.2C4.8 14.1 4.9 17.8 5.2 20.1C5.4 21 18.5 21.1 18.9 20.1C19.2 17.6 19.2 13.9 19 10.1" stroke="${p.ink}" stroke-width="1.28"/>
+  <path d="M10.1 20.6C10 18.2 10 16.3 10.3 14.9C11.3 14.4 12.8 14.4 13.8 14.9C14.1 16.3 14.1 18.2 14 20.6" stroke="${p.accentBlue}" stroke-width="1.2"/>`,
     'folder-root-open': `
-      <path d="M5.4 10.8 L11.8 4.4 L18.5 10.6 L18.4 18.8 Q12 19.2 5.5 18.8 Z" stroke="${p.accentBlue}" stroke-width="1.65" fill="${p.folderFill}"/>
-      <path d="M10.1 18.8 L10.1 14 Q11.8 13.6 13.5 14 L13.5 18.8" stroke="${p.accentBlue}" stroke-width="1.5"/>`,
+  <path d="M3.2 11.4C6.1 8.4 9.5 5.1 12.1 3.1C14.7 5.2 18.2 8.5 21 11.2" stroke="${p.accentBlue}" stroke-width="1.32"/>
+  <path d="M5.1 10.2C4.8 14.1 4.9 17.8 5.2 20.1C5.4 21 18.5 21.1 18.9 20.1C19.2 17.6 19.2 13.9 19 10.1" stroke="${p.accentBlue}" stroke-width="1.28"/>
+  <path d="M9.6 14.7C11.1 14 13.2 14 14.4 14.7" stroke="${p.ink}" stroke-width="1.2"/>`,
 
-    // 前端 & Web
-    vue: `
-      <path d="M3.4 5.5 Q6 5.3 8.1 5.6 L12 12.3 L15.8 5.6 Q18 5.3 20.6 5.5 Q16.6 13.1 12 20.3 Q7.4 13.1 3.4 5.5 Z" stroke="${p.accentTeal}" stroke-width="1.65" fill="${p.folderFill}"/>
-      <path d="M7.6 5.8 L12 13.2 L16.4 5.8" stroke="${p.accentGreen}" stroke-width="1.6"/>`,
-    react: `
-      <circle cx="12" cy="12" r="1.55" fill="${p.accentCyan}"/>
-      <ellipse cx="12" cy="12" rx="8.6" ry="3.3" stroke="${p.accentCyan}" stroke-width="1.55"/>
-      <ellipse cx="12" cy="12" rx="8.6" ry="3.3" transform="rotate(60 12 12)" stroke="${p.accentCyan}" stroke-width="1.55"/>
-      <ellipse cx="12" cy="12" rx="8.6" ry="3.3" transform="rotate(120 12 12)" stroke="${p.accentCyan}" stroke-width="1.55"/>`,
-    js: `
-      <path d="M4.6 4.7 Q12 4.3 19.4 4.7 Q19.7 12 19.4 19.3 Q12 19.7 4.6 19.3 Q4.3 12 4.6 4.7 Z" stroke="${p.accentYellow}" stroke-width="1.65" fill="${p.folderFill}"/>
-      <path d="M10.8 10.6 L10.8 15.2 Q10.8 16.9 9 16.8 Q7.8 16.7 7.6 15.7" stroke="${p.accentYellow}" stroke-width="1.65"/>
-      <path d="M16.7 11.4 Q15.4 10.4 14 11.1 Q13.1 11.8 14.3 12.8 L15.9 13.7 Q17.1 14.6 16.2 15.9 Q14.8 17 13.1 16" stroke="${p.accentYellow}" stroke-width="1.65"/>`,
-    ts: `
-      <path d="M4.6 4.7 Q12 4.3 19.4 4.7 Q19.7 12 19.4 19.3 Q12 19.7 4.6 19.3 Q4.3 12 4.6 4.7 Z" stroke="${p.accentBlue}" stroke-width="1.65" fill="${p.folderFill}"/>
-      <path d="M7.3 10.8 L11.9 10.8 M9.6 10.9 L9.6 16.5" stroke="${p.accentBlue}" stroke-width="1.65"/>
-      <path d="M16.9 11.5 Q15.6 10.5 14.2 11.2 Q13.3 11.9 14.5 12.8 L16.1 13.7 Q17.3 14.6 16.4 15.9 Q15 17 13.3 16" stroke="${p.accentBlue}" stroke-width="1.65"/>`,
-    dts: `
-      <path d="M4.6 4.7 Q12 4.3 19.4 4.7 Q19.7 12 19.4 19.3 Q12 19.7 4.6 19.3 Q4.3 12 4.6 4.7 Z" stroke="${p.accentBlue}" stroke-width="1.55" stroke-dasharray="14 2.5 18 2"/>
-      <path d="M7.8 10.8 L11.8 10.8 M9.8 10.9 L9.8 16.3 M16.6 11.6 Q15.3 10.7 14.1 11.4 Q13.4 12.2 14.6 13 L15.9 13.8 Q16.9 14.7 16 15.9 Q14.7 16.7 13.3 15.9" stroke="${p.accentCyan}" stroke-width="1.55"/>`,
+    // 前端 & Web（基于第 3 个参考 SVG 的舒展曲线笔触）
     html: `
-      <path d="M4.7 4.4 Q12 4.1 19.3 4.4 L18 17.5 L12 19.9 L6 17.5 Z" stroke="${p.accentOrange}" stroke-width="1.65" fill="${p.folderFill}"/>
-      <path d="M9.3 9.7 L7.1 12 L9.3 14.3 M14.7 9.7 L16.9 12 L14.7 14.3 M12.8 8.9 L11.1 15.1" stroke="${p.accentOrange}" stroke-width="1.55"/>`,
+  <path d="M7.1093 16.9997L1.7829 13.707C0.7055 13.0452 0.7459 11.3949 1.8555 10.7936L8.8242 6.9965M16.8905 6.9965L22.2169 10.2892C23.2943 10.955 23.2499 12.6014 22.1443 13.2066L15.1715 16.9997" stroke="${p.accentOrange}" stroke-width="1.32"/>`,
+    xml: `
+  <path d="M6.8 16.6L1.9 13.6C0.9 13 0.9 11.4 2 10.8L8.1 7.4M17.2 7.4L22.1 10.4C23.1 11 23.1 12.6 22 13.2L15.9 16.6M13.9 5.3L10.1 18.7" stroke="${p.accentOrange}" stroke-width="1.28"/>`,
+    vue: `
+  <path d="M2.2 4.6C4.4 4.3 6.2 4.4 7.7 4.6C9.3 7.6 10.7 10.1 12 12.4C13.4 10.1 14.8 7.5 16.3 4.6C17.9 4.4 19.8 4.3 21.8 4.6C18.5 10.8 15.2 16.4 12 21.2C8.7 16.3 5.5 10.8 2.2 4.6Z" stroke="${p.accentTeal}" stroke-width="1.3"/>
+  <path d="M7.2 4.9C8.9 8.1 10.5 10.8 12 13.5C13.6 10.8 15.2 8 16.8 4.9" stroke="${p.accentGreen}" stroke-width="1.24"/>`,
+    react: `
+  <circle cx="12" cy="12" r="1.25" stroke="${p.accentCyan}" stroke-width="1.25"/>
+  <ellipse cx="12" cy="12" rx="9.8" ry="3.7" stroke="${p.accentCyan}" stroke-width="1.22"/>
+  <ellipse cx="12" cy="12" rx="9.8" ry="3.7" transform="rotate(60 12 12)" stroke="${p.accentCyan}" stroke-width="1.22"/>
+  <ellipse cx="12" cy="12" rx="9.8" ry="3.7" transform="rotate(120 12 12)" stroke="${p.accentCyan}" stroke-width="1.22"/>`,
+    js: `
+  <path d="M9.6 5.8C9.4 9.7 9.5 13.7 9.4 16.4C9.3 18.6 7.5 19.6 5.5 19.1C4.1 18.7 3.3 17.5 3.3 16.2" stroke="${p.accentYellow}" stroke-width="1.38"/>
+  <path d="M19.8 8.3C18.4 6.1 15.2 5.9 13.7 7.6C12.3 9.2 13.5 10.9 15.8 11.9L17.9 12.8C20.2 13.9 20.6 16.4 18.7 18.1C16.7 19.8 13.2 19.1 12.1 17" stroke="${p.accentYellow}" stroke-width="1.38"/>
+  <path d="M2.5 21.3C7.2 21.6 14.5 21.5 21.4 21" stroke="${p.muted}" stroke-width="1.1"/>`,
+    ts: `
+  <path d="M3.2 6.8C6.2 6.5 9.6 6.5 12.4 6.8M7.8 6.8C7.6 10.8 7.7 15.1 7.9 18.8" stroke="${p.accentBlue}" stroke-width="1.38"/>
+  <path d="M20.4 8.5C19 6.4 15.9 6.2 14.5 7.8C13.1 9.4 14.3 11 16.5 12L18.5 12.9C20.7 14 21.1 16.4 19.3 18C17.4 19.6 14.1 19 13 17" stroke="${p.accentBlue}" stroke-width="1.38"/>
+  <path d="M2.5 21.3C7.2 21.6 14.5 21.5 21.4 21" stroke="${p.muted}" stroke-width="1.1"/>`,
+    dts: `
+  <path d="M3.2 6.8C6.2 6.5 9.6 6.5 12.4 6.8M7.8 6.8C7.6 10.8 7.7 15.1 7.9 18.8" stroke="${p.accentCyan}" stroke-width="1.32"/>
+  <path d="M20.4 8.5C19 6.4 15.9 6.2 14.5 7.8C13.1 9.4 14.3 11 16.5 12L18.5 12.9C20.7 14 21.1 16.4 19.3 18C17.4 19.6 14.1 19 13 17" stroke="${p.accentCyan}" stroke-width="1.32"/>
+  <path d="M2.5 21.3L8.2 21.4M11.2 21.4L16.2 21.3M18.9 21.2L21.5 21.1" stroke="${p.accentBlue}" stroke-width="1.2"/>`,
     css: `
-      <path d="M4.7 4.4 Q12 4.1 19.3 4.4 L18 17.5 L12 19.9 L6 17.5 Z" stroke="${p.accentBlue}" stroke-width="1.65" fill="${p.folderFill}"/>
-      <path d="M8.6 9.5 L15.4 9.5 L14.8 14.8 L12 15.9 L9.2 14.8 L9 13.2 M9 12 L15 12" stroke="${p.accentBlue}" stroke-width="1.55"/>`,
+  <path d="M8.7 4.2C7.8 9.2 7 14.5 6.3 19.8M17.5 4.2C16.6 9.2 15.8 14.5 15.1 19.8" stroke="${p.accentBlue}" stroke-width="1.35"/>
+  <path d="M3.5 9.2C8.9 8.8 15 8.8 20.6 9.1M2.7 15C8.2 14.7 14.4 14.7 19.9 15" stroke="${p.accentBlue}" stroke-width="1.35"/>`,
     scss: `
-      <path d="M4.6 5.6 Q12 5.2 19.4 5.6 Q19.7 12 19.4 18.4 Q12 18.8 4.6 18.4 Q4.3 12 4.6 5.6 Z" stroke="${p.accentPink}" stroke-width="1.65" fill="${p.folderFill}"/>
-      <path d="M14.8 9.2 Q12.8 7.8 10.5 8.8 Q8.7 9.7 9.9 11.4 Q11.4 12.5 13.8 13.2 Q15.4 13.9 14.1 15.5 Q12.2 16.8 9.2 15.4" stroke="${p.accentPink}" stroke-width="1.65"/>`,
+  <path d="M18.6 6.6C16.1 4.1 10.8 4.1 8.4 6.3C6.1 8.4 7.7 10.6 11.4 11.7C15.6 12.9 18.2 14.6 16.3 17.5C14.1 20.4 7.5 20.2 4.8 17.1" stroke="${p.accentPink}" stroke-width="1.35"/>
+  <path d="M19.8 17.6C18.2 18.4 16.8 19.1 15.4 19.4" stroke="${p.muted}" stroke-width="1.15"/>`,
     vite: `
-      <path d="M4.2 5.4 Q12 7.2 19.8 5.4 L12.3 19.7 Z" stroke="${p.accentPurple}" stroke-width="1.6" fill="${p.folderFill}"/>
-      <path d="M13.2 5.2 L10.2 10.4 L12.9 10.1 L11.3 14.6 L15.4 9.1 L12.7 9.4 Z" stroke="${p.accentYellow}" stroke-width="1.45"/>`,
+  <path d="M3.1 4.8C9.2 6.8 15.1 6.7 20.9 4.7C18.2 10.8 15.1 16.4 12.1 21.3C8.8 16.2 5.8 10.7 3.1 4.8Z" stroke="${p.accentPurple}" stroke-width="1.28"/>
+  <path d="M13.5 4.4L9.8 10.5L13 10.1L11 15.7L16.1 9L12.8 9.3Z" stroke="${p.accentYellow}" stroke-width="1.2"/>`,
     tailwind: `
-      <path d="M4.3 10.6 Q6.4 6.6 10.1 8.4 Q12 9.4 13.2 10.8 Q15.3 12.7 17.8 11.2 Q18.8 10.5 19.5 9.2" stroke="${p.accentCyan}" stroke-width="1.7"/>
-      <path d="M4.5 15.7 Q6.6 11.7 10.3 13.5 Q12.2 14.5 13.4 15.9 Q15.5 17.8 18 16.3 Q19 15.6 19.7 14.3" stroke="${p.accentCyan}" stroke-width="1.7"/>`,
+  <path d="M2.6 10.2C4.9 5.5 8.9 5.3 11.7 8.4C14.1 11.2 18.1 11.4 21.4 7.3" stroke="${p.accentCyan}" stroke-width="1.35"/>
+  <path d="M2.6 16.5C4.9 11.8 8.9 11.6 11.7 14.7C14.1 17.5 18.1 17.7 21.4 13.6" stroke="${p.accentCyan}" stroke-width="1.35"/>`,
 
     // 后端 & 编程语言
     java: `
-      <path d="M6.8 11.2 Q11.6 10.8 16.2 11.2 L15.6 16.3 Q15.2 18.6 11.5 18.7 Q7.8 18.6 7.4 16.3 Z" stroke="${p.accentOrange}" stroke-width="1.65" fill="${p.folderFill}"/>
-      <path d="M16.2 12 Q18.8 11.8 18.8 13.8 Q18.8 15.6 16 15.6" stroke="${p.accentOrange}" stroke-width="1.55"/>
-      <path d="M5.6 20.4 Q11.6 20.9 17.5 20.4" stroke="${p.accentCoral}" stroke-width="1.55"/>
-      <path d="M9.6 8.5 Q8.7 6.8 10.1 5.4 Q11 4.4 10.4 3.4 M13.2 8.4 Q12.4 6.8 13.7 5.5 Q14.5 4.5 13.9 3.6" stroke="${p.accentBlue}" stroke-width="1.45"/>`,
+  <path d="M5.6 10.5C10.1 10.1 13.7 10.1 17.1 10.5C17.2 13.6 16.7 16.4 15.4 17.9C13.6 19.4 9.1 19.4 7.3 17.9C6 16.4 5.5 13.6 5.6 10.5Z" stroke="${p.accentOrange}" stroke-width="1.3"/>
+  <path d="M17.2 11.5C20.2 11.2 20.5 15.6 16.9 15.8" stroke="${p.accentOrange}" stroke-width="1.25"/>
+  <path d="M3.8 20.9C8.9 21.5 14.4 21.5 19.3 20.8" stroke="${p.accentCoral}" stroke-width="1.25"/>
+  <path d="M9.1 8.1C8.1 6.1 9.9 4.5 9.8 2.6M13.2 8C12.3 6.1 14 4.5 13.8 2.7" stroke="${p.accentBlue}" stroke-width="1.18"/>`,
     kotlin: `
-      <path d="M5 4.8 L18.8 4.8 L11.7 12 L18.9 19.2 L5 19.2 Q4.7 12 5 4.8 Z" stroke="${p.accentPurple}" stroke-width="1.65" fill="${p.folderFill}"/>
-      <path d="M5.2 13.4 L13.4 5 M5.4 19 L11.8 12.1" stroke="${p.accentOrange}" stroke-width="1.5"/>`,
+  <path d="M4.2 3.8C9.8 3.6 15.1 3.7 19.8 3.9L11.8 12L19.9 20.1C14.9 20.3 9.4 20.4 4.2 20.1C3.9 14.8 3.9 9.1 4.2 3.8Z" stroke="${p.accentPurple}" stroke-width="1.3"/>
+  <path d="M4.4 14.2L14.5 4.1M4.5 19.8L11.8 12.1" stroke="${p.accentOrange}" stroke-width="1.2"/>`,
     python: `
-      <path d="M11.9 4.2 Q15.6 4.2 15.6 7 L15.6 10.5 Q15.6 11.8 14.1 11.8 L9.6 11.8 Q7.8 11.8 7.8 13.5 L7.8 15.6 L5.6 15.6 Q4.2 15.6 4.2 12.1 Q4.2 8.4 6.8 8.4 L11.5 8.4 L11.5 7.4 L7.7 7.4 Q7.7 4.2 11.9 4.2 Z" stroke="${p.accentBlue}" stroke-width="1.55"/>
-      <path d="M12.1 19.8 Q8.4 19.8 8.4 17 L8.4 13.5 Q8.4 12.2 9.9 12.2 L14.4 12.2 Q16.2 12.2 16.2 10.5 L16.2 8.4 L18.4 8.4 Q19.8 8.4 19.8 11.9 Q19.8 15.6 17.2 15.6 L12.5 15.6 L12.5 16.6 L16.3 16.6 Q16.3 19.8 12.1 19.8 Z" stroke="${p.accentYellow}" stroke-width="1.55"/>
-      <circle cx="9.8" cy="6.1" r="0.8" fill="${p.accentBlue}"/>
-      <circle cx="14.2" cy="17.9" r="0.8" fill="${p.accentYellow}"/>`,
+  <path d="M12.1 2.8C15.9 2.7 16.5 4.4 16.5 7.4C16.5 10.1 16.3 11.6 13.6 11.7L9.3 11.8C7.1 11.8 6.8 13.4 6.8 15.5L4.5 15.5C2.7 15.4 2.6 11.5 3.1 9.2C3.6 7.4 5.6 7.4 11.5 7.5" stroke="${p.accentBlue}" stroke-width="1.28"/>
+  <path d="M11.9 21.2C8.1 21.3 7.5 19.6 7.5 16.6C7.5 13.9 7.7 12.4 10.4 12.3L14.7 12.2C16.9 12.2 17.2 10.6 17.2 8.5L19.5 8.5C21.3 8.6 21.4 12.5 20.9 14.8C20.4 16.6 18.4 16.6 12.5 16.5" stroke="${p.accentYellow}" stroke-width="1.28"/>
+  <circle cx="9.6" cy="5.2" r="0.7" stroke="${p.accentBlue}" stroke-width="1.15"/>
+  <circle cx="14.4" cy="18.8" r="0.7" stroke="${p.accentYellow}" stroke-width="1.15"/>`,
     go: `
-      <path d="M3.6 9.5 L6.7 9.5 M2.8 12.1 L5.9 12.1 M4.1 14.7 L6.5 14.7" stroke="${p.accentCyan}" stroke-width="1.5"/>
-      <path d="M11.6 9.2 Q9.5 8.8 8.4 10.7 Q7.6 12.8 8.8 14.4 Q10.4 15.6 12 14.1 L12 12.3 L10.4 12.3" stroke="${p.accentCyan}" stroke-width="1.6"/>
-      <ellipse cx="17.2" cy="12" rx="2.9" ry="2.8" stroke="${p.accentCyan}" stroke-width="1.6"/>`,
+  <path d="M2.2 9.2L5.9 9.2M1.4 12.1L5.1 12.1M2.8 15L5.7 15" stroke="${p.accentCyan}" stroke-width="1.2"/>
+  <path d="M12.4 8.5C10.1 7.7 7.8 9.1 7.4 11.9C7 14.8 9.2 16.5 11.6 15.4C12.7 14.9 13 13.8 13 12.4L10.6 12.4" stroke="${p.accentCyan}" stroke-width="1.32"/>
+  <path d="M18.6 8.3C16.3 8.3 15.1 10.1 15.1 12.2C15.1 14.5 16.4 16 18.7 15.9C21 15.8 22.1 14.1 22.1 12C22.1 9.9 20.8 8.3 18.6 8.3Z" stroke="${p.accentCyan}" stroke-width="1.32"/>`,
     rust: `
-      <circle cx="12" cy="12" r="6.4" stroke="${p.accentOrange}" stroke-width="1.65" stroke-dasharray="3.2 2.1"/>
-      <circle cx="12" cy="12" r="3.4" stroke="${p.ink}" stroke-width="1.5"/>
-      <path d="M10.4 14.2 L10.4 9.7 L12.5 9.7 Q13.8 9.7 13.8 11 Q13.8 12.1 12.3 12.2 L10.6 12.2 M12.2 12.2 L13.9 14.2" stroke="${p.accentOrange}" stroke-width="1.4"/>`,
+  <circle cx="12" cy="12" r="8.2" stroke="${p.accentOrange}" stroke-width="1.28" stroke-dasharray="3.1 2.2"/>
+  <path d="M9.6 15.6L9.6 8.4L12.9 8.4C14.7 8.4 14.8 11.8 12.8 11.9L9.8 11.9M12.6 12L15 15.6" stroke="${p.ink}" stroke-width="1.28"/>`,
     c: `
-      <path d="M12 4.2 L18.7 8 L18.7 16 L12 19.8 L5.3 16 L5.3 8 Z" stroke="${p.accentBlue}" stroke-width="1.6" fill="${p.folderFill}"/>
-      <path d="M14.7 9.7 Q12.8 8.1 10.5 9.2 Q8.8 10.3 8.9 12.3 Q9.1 14.5 11.2 15.1 Q13.2 15.5 14.7 14.1" stroke="${p.accentBlue}" stroke-width="1.65"/>`,
+  <path d="M16.8 6.8C14.3 4.3 9.7 4.4 7.3 7.3C5.2 9.9 5.3 14.5 7.7 17.1C10.1 19.6 14.5 19.5 16.9 16.9" stroke="${p.accentBlue}" stroke-width="1.4"/>`,
     cpp: `
-      <path d="M12 4.2 L18.7 8 L18.7 16 L12 19.8 L5.3 16 L5.3 8 Z" stroke="${p.accentBlue}" stroke-width="1.6" fill="${p.folderFill}"/>
-      <path d="M12.3 9.7 Q10.6 8.3 8.9 9.5 Q7.6 10.8 7.9 12.7 Q8.4 14.7 10.4 14.9 Q11.6 14.9 12.4 14" stroke="${p.accentBlue}" stroke-width="1.55"/>
-      <path d="M14.3 11 L14.3 13.2 M13.2 12.1 L15.4 12.1 M16.7 11 L16.7 13.2 M15.6 12.1 L17.8 12.1" stroke="${p.accentCyan}" stroke-width="1.35"/>`,
+  <path d="M11.6 7.1C9.5 4.8 5.6 5 3.8 7.7C2.1 10.2 2.2 14.3 4.1 16.7C6.1 19 9.7 18.8 11.6 16.5" stroke="${p.accentBlue}" stroke-width="1.35"/>
+  <path d="M15.1 9.8L15.1 14.2M12.9 12L17.3 12M20.1 9.8L20.1 14.2M17.9 12L22.3 12" stroke="${p.accentCyan}" stroke-width="1.25"/>`,
     php: `
-      <ellipse cx="12" cy="12" rx="8.8" ry="5.6" stroke="${p.accentPurple}" stroke-width="1.65" fill="${p.folderFill}"/>
-      <path d="M6.6 14.4 L7.2 10.1 L8.8 10.1 Q9.8 10.1 9.7 11.3 Q9.5 12.4 8.3 12.4 L7 12.4 M11.3 9.5 L10.7 14.3 M11.1 11.7 L12.9 11.7 L12.6 14.3 M14.8 14.4 L15.4 10.1 L17 10.1 Q18 10.1 17.9 11.3 Q17.7 12.4 16.5 12.4 L15.2 12.4" stroke="${p.accentPurple}" stroke-width="1.35"/>`,
+  <ellipse cx="12" cy="12" rx="9.8" ry="6.2" stroke="${p.accentPurple}" stroke-width="1.28"/>
+  <path d="M6.2 14.7L6.9 9.8L8.6 9.8C9.8 9.8 9.8 12.4 8.3 12.4L6.7 12.4M11.5 9.2L10.8 14.7M11.2 11.8L13.3 11.8L13 14.7M15.4 14.7L16.1 9.8L17.8 9.8C19 9.8 19 12.4 17.5 12.4L15.9 12.4" stroke="${p.accentPurple}" stroke-width="1.15"/>`,
     ruby: `
-      <path d="M7.2 5.4 L16.8 5.4 L20.1 9.7 L12 19.3 L3.9 9.7 Z" stroke="${p.accentCoral}" stroke-width="1.65" fill="${p.folderFill}"/>
-      <path d="M4.2 9.7 L19.8 9.7 M8.5 5.6 L12 9.7 L15.5 5.6 M12 9.7 L12 19" stroke="${p.accentCoral}" stroke-width="1.35"/>`,
-    // 参考图第2行最右边的双层服务器/数据库条
+  <path d="M6.6 4.4C10.2 4.1 14.1 4.1 17.4 4.4L21.4 9.7C18.3 13.7 15.1 17.2 12 20.2C8.8 17.1 5.6 13.6 2.6 9.7Z" stroke="${p.accentCoral}" stroke-width="1.3"/>
+  <path d="M3 9.7C9.1 9.4 15.2 9.4 21 9.7M8.2 4.6L12 9.7L15.8 4.6M12 9.8L12 19.9" stroke="${p.accentCoral}" stroke-width="1.15"/>`,
+    // 参考图第 2 行最右侧的双层服务器/数据库条（舒展全宽）
     database: `
-      <path d="M4.2 6.8 Q4.2 5.1 6 5.1 L18 5.1 Q19.8 5.1 19.8 6.8 L19.8 8.8 Q19.8 10.4 18 10.4 L6 10.4 Q4.2 10.4 4.2 8.8 Z" stroke="${p.accentYellow}" stroke-width="1.6" fill="${p.folderFill}"/>
-      <path d="M4.2 14.8 Q4.2 13.1 6 13.1 L18 13.1 Q19.8 13.1 19.8 14.8 L19.8 16.8 Q19.8 18.4 18 18.4 L6 18.4 Q4.2 18.4 4.2 16.8 Z" stroke="${p.accentYellow}" stroke-width="1.6" fill="${p.folderFill}"/>
-      <circle cx="16.8" cy="7.8" r="1" stroke="${p.accentBlue}" stroke-width="1.35"/>
-      <circle cx="16.8" cy="15.8" r="1" stroke="${p.accentBlue}" stroke-width="1.35"/>
-      <path d="M7.2 7.8 L10.2 7.8 M7.2 15.8 L10.2 15.8" stroke="${p.muted}" stroke-width="1.4"/>`,
+  <path d="M2.6 6.2C2.6 4.3 4.1 4 6 4L18 4C19.9 4 21.4 4.4 21.4 6.2L21.3 8.4C21.3 10.2 19.9 10.5 18 10.5L6 10.5C4.1 10.5 2.7 10.1 2.6 8.4Z" stroke="${p.accentYellow}" stroke-width="1.28"/>
+  <path d="M2.6 15.4C2.6 13.5 4.1 13.2 6 13.2L18 13.2C19.9 13.2 21.4 13.6 21.4 15.4L21.3 17.6C21.3 19.4 19.9 19.7 18 19.7L6 19.7C4.1 19.7 2.7 19.3 2.6 17.6Z" stroke="${p.accentYellow}" stroke-width="1.28"/>
+  <circle cx="17.8" cy="7.3" r="1.15" stroke="${p.accentBlue}" stroke-width="1.2"/>
+  <circle cx="17.8" cy="16.5" r="1.15" stroke="${p.accentBlue}" stroke-width="1.2"/>`,
 
     // 数据 & 配置 & 文档
     json: `
-      <path d="M9.1 5.4 Q6.7 5.5 6.8 8.3 L6.8 10.1 Q6.8 11.7 4.9 12 Q6.8 12.4 6.8 14 L6.8 15.9 Q6.7 18.5 9.1 18.6" stroke="${p.accentYellow}" stroke-width="1.7"/>
-      <path d="M14.9 5.4 Q17.3 5.5 17.2 8.3 L17.2 10.1 Q17.2 11.7 19.1 12 Q17.2 12.4 17.2 14 L17.2 15.9 Q17.3 18.5 14.9 18.6" stroke="${p.accentYellow}" stroke-width="1.7"/>
-      <circle cx="10.2" cy="12" r="0.9" fill="${p.accentOrange}"/>
-      <circle cx="13.8" cy="12" r="0.9" fill="${p.accentOrange}"/>`,
+  <path d="M9.4 3.6C6.4 3.7 6.3 5.7 6.5 8.4C6.6 10.3 6.2 11.6 3.7 12C6.2 12.4 6.6 13.7 6.5 15.6C6.3 18.3 6.4 20.3 9.4 20.4" stroke="${p.accentYellow}" stroke-width="1.35"/>
+  <path d="M14.6 3.6C17.6 3.7 17.7 5.7 17.5 8.4C17.4 10.3 17.8 11.6 20.3 12C17.8 12.4 17.4 13.7 17.5 15.6C17.7 18.3 17.6 20.3 14.6 20.4" stroke="${p.accentYellow}" stroke-width="1.35"/>
+  <circle cx="12" cy="9.4" r="0.85" stroke="${p.accentOrange}" stroke-width="1.2"/>
+  <circle cx="12" cy="14.6" r="0.85" stroke="${p.accentOrange}" stroke-width="1.2"/>`,
     yaml: `
-      <path d="M6.2 6.2 L10.6 6.2 M6.2 12 L13.8 12 M6.2 17.8 L17.4 17.8" stroke="${p.accentCoral}" stroke-width="1.75"/>
-      <path d="M13.5 6.2 L17.6 6.2 M16.4 12 L17.6 12" stroke="${p.muted}" stroke-width="1.6"/>
-      <circle cx="4.5" cy="6.2" r="0.9" fill="${p.accentCoral}"/>
-      <circle cx="4.5" cy="12" r="0.9" fill="${p.accentCoral}"/>
-      <circle cx="4.5" cy="17.8" r="0.9" fill="${p.accentCoral}"/>`,
-    xml: `
-      <path d="M8.1 7.6 L4.1 12 L8.1 16.4 M15.9 7.6 L19.9 12 L15.9 16.4 M13.4 6.3 L10.6 17.7" stroke="${p.accentOrange}" stroke-width="1.65"/>`,
+  <circle cx="4.2" cy="5.8" r="1.05" stroke="${p.accentCoral}" stroke-width="1.2"/>
+  <circle cx="4.2" cy="12" r="1.05" stroke="${p.accentCoral}" stroke-width="1.2"/>
+  <circle cx="4.2" cy="18.2" r="1.05" stroke="${p.accentCoral}" stroke-width="1.2"/>
+  <path d="M7.6 5.8C10.9 5.6 14.5 5.6 18.8 5.9M7.6 12C11.4 11.8 15.9 11.8 20.6 12.1M7.6 18.2C10.4 18 13.1 18 16.5 18.2" stroke="${p.ink}" stroke-width="1.28"/>`,
     config: `
-      <circle cx="12" cy="12" r="3.1" stroke="${p.accentPurple}" stroke-width="1.6"/>
-      <path d="M12 4.4 L12 6.7 M12 17.3 L12 19.6 M4.4 12 L6.7 12 M17.3 12 L19.6 12 M6.7 6.7 L8.3 8.3 M15.7 15.7 L17.3 17.3 M17.3 6.7 L15.7 8.3 M8.3 15.7 L6.7 17.3" stroke="${p.ink}" stroke-width="1.65"/>`,
+  <circle cx="12" cy="12" r="3.6" stroke="${p.accentPurple}" stroke-width="1.28"/>
+  <path d="M12 3.1L12 6.2M12 17.8L12 20.9M3.1 12L6.2 12M17.8 12L20.9 12M5.7 5.7L7.9 7.9M16.1 16.1L18.3 18.3M18.3 5.7L16.1 7.9M7.9 16.1L5.7 18.3" stroke="${p.ink}" stroke-width="1.28"/>`,
     env: `
-      <circle cx="9" cy="14.5" r="3.4" stroke="${p.accentYellow}" stroke-width="1.65" fill="${p.folderFill}"/>
-      <path d="M11.6 12.2 L18.5 5.4 L19.6 6.7 M15.9 8.1 L17.7 9.9" stroke="${p.accentYellow}" stroke-width="1.65"/>`,
+  <circle cx="7.4" cy="16.4" r="3.9" stroke="${p.accentYellow}" stroke-width="1.3"/>
+  <path d="M10.4 13.5L19.6 4.2C20.2 4.7 20.8 5.4 21.1 6.1M16.7 7.2L19 9.5M14.3 9.6L16.1 11.4" stroke="${p.accentYellow}" stroke-width="1.3"/>`,
     markdown: `
-      <path d="M4.1 6.5 Q12 6.1 19.9 6.5 Q20.2 12 19.9 17.5 Q12 17.9 4.1 17.5 Q3.8 12 4.1 6.5 Z" stroke="${p.accentBlue}" stroke-width="1.6" fill="${p.folderFill}"/>
-      <path d="M7 14.5 L7 9.4 L9.3 12.1 L11.6 9.4 L11.6 14.5 M15.6 9.4 L15.6 14.4 M13.8 12.6 L15.6 14.6 L17.4 12.6" stroke="${p.accentBlue}" stroke-width="1.55"/>`,
-    // 参考图右上角的星标奖章 -> LICENSE
+  <path d="M2.6 6.2C8.8 5.7 15.4 5.8 21.4 6.2C21.8 10.1 21.7 14.4 21.3 17.8C15.2 18.3 8.6 18.2 2.7 17.8C2.3 14.2 2.3 9.9 2.6 6.2Z" stroke="${p.accentBlue}" stroke-width="1.28"/>
+  <path d="M6.1 14.9L6.2 9.1L8.9 12.2L11.6 9.1L11.7 14.9M16.3 9.1L16.3 14.8M14.1 12.8L16.3 15L18.5 12.8" stroke="${p.accentBlue}" stroke-width="1.25"/>`,
+    // 参考图右上角星标奖章
     license: `
-      <circle cx="12" cy="9.7" r="5.3" stroke="${p.accentYellow}" stroke-width="1.65" fill="${p.folderFill}"/>
-      <path d="M12 6.9 L12.9 8.8 L14.9 9 L13.4 10.4 L13.8 12.4 L12 11.4 L10.2 12.4 L10.6 10.4 L9.1 9 L11.1 8.8 Z" stroke="${p.accentYellow}" stroke-width="1.35"/>
-      <path d="M9.5 14.5 L8.6 19.9 L12 18 L15.4 19.9 L14.5 14.5" stroke="${p.accentYellow}" stroke-width="1.55"/>
-      <path d="M18.3 5.2 L19.9 4.2 M19 7.8 L20.7 7.6" stroke="${p.accentOrange}" stroke-width="1.4"/>`,
-    // 参考图日历 21 -> CHANGELOG
+  <circle cx="12" cy="9.2" r="5.9" stroke="${p.accentYellow}" stroke-width="1.28"/>
+  <path d="M12 5.9L13 8.1L15.4 8.4L13.6 10L14.1 12.4L12 11.2L9.9 12.4L10.4 10L8.6 8.4L11 8.1Z" stroke="${p.accentYellow}" stroke-width="1.15"/>
+  <path d="M9.1 14.6L8 21.1L12 18.8L16 21.1L14.9 14.6" stroke="${p.accentYellow}" stroke-width="1.25"/>
+  <path d="M19.1 4.4L21.1 3.1M19.9 7.3L22 7.1" stroke="${p.accentOrange}" stroke-width="1.2"/>`,
+    // 参考图日历 21
     changelog: `
-      <path d="M4.6 6.8 Q12 6.4 19.4 6.8 Q19.7 13 19.4 19.2 Q12 19.6 4.6 19.2 Q4.3 13 4.6 6.8 Z" stroke="${p.accentTeal}" stroke-width="1.6" fill="${p.folderFill}"/>
-      <path d="M4.8 10.2 L19.2 10.2" stroke="${p.accentTeal}" stroke-width="1.45"/>
-      <circle cx="8.5" cy="6.1" r="1.3" stroke="${p.ink}" stroke-width="1.5"/>
-      <circle cx="15.5" cy="6.1" r="1.3" stroke="${p.ink}" stroke-width="1.5"/>
-      <path d="M8.7 13.4 Q10 12.4 10.7 13.5 Q11.1 14.5 8.8 16.5 L11.2 16.5 M13.9 13.2 L14.9 12.7 L14.9 16.6" stroke="${p.ink}" stroke-width="1.45"/>`,
+  <path d="M3.2 6.5C8.8 6 15.2 6 20.8 6.5C21.2 11.4 21.1 16.5 20.7 19.9C15.2 20.4 8.8 20.4 3.3 19.9C2.9 16.4 2.9 11.3 3.2 6.5Z" stroke="${p.accentTeal}" stroke-width="1.28"/>
+  <path d="M3.4 10.4C9.2 10.1 15 10.1 20.6 10.4" stroke="${p.accentTeal}" stroke-width="1.2"/>
+  <circle cx="7.9" cy="5.6" r="1.4" stroke="${p.ink}" stroke-width="1.25"/>
+  <circle cx="16.1" cy="5.6" r="1.4" stroke="${p.ink}" stroke-width="1.25"/>
+  <path d="M8 13.7C9.4 12.6 10.6 13.4 10.3 14.6C9.9 15.7 8.4 16.5 7.9 17.3L10.9 17.3M14.2 13.6L15.4 13L15.4 17.3" stroke="${p.ink}" stroke-width="1.2"/>`,
+    // 参考图气泡
     readme: `
-      <path d="M4.2 11.2 Q4.2 6.8 6.8 6.4 Q12 5.9 17.2 6.4 Q19.8 6.8 19.8 11.2 Q19.8 15.6 17.2 16 L11.5 16.2 L8.1 19 L8.4 16 Q4.2 15.6 4.2 11.2 Z" stroke="${p.accentBlue}" stroke-width="1.65" fill="${p.folderFill}"/>
-      <path d="M12 9.4 L12 12.4" stroke="${p.accentBlue}" stroke-width="1.6"/>
-      <circle cx="12" cy="14.2" r="0.8" fill="${p.accentBlue}"/>`,
+  <path d="M2.6 10.8C2.6 5.6 5.2 4.7 12 4.7C18.8 4.7 21.4 5.6 21.4 10.8C21.4 15.9 18.8 16.8 11.8 16.9L7.4 20.4L7.7 16.8C4 16.4 2.6 14.8 2.6 10.8Z" stroke="${p.accentBlue}" stroke-width="1.28"/>
+  <path d="M12 8.7L12 12.1" stroke="${p.accentBlue}" stroke-width="1.3"/>
+  <circle cx="12" cy="14.1" r="0.7" stroke="${p.accentBlue}" stroke-width="1.2"/>`,
 
     // 工程工具 & 包管理 & 版本控制
     package: `
-      <path d="M4.8 8.3 L12 4.6 L19.2 8.3 L19.2 15.8 L12 19.5 L4.8 15.8 Z" stroke="${p.accentGreen}" stroke-width="1.65" fill="${p.folderFill}"/>
-      <path d="M5 8.5 L12 12 L19 8.5 M12 12 L12 19.3" stroke="${p.accentGreen}" stroke-width="1.5"/>
-      <path d="M8.5 6.4 L15.4 10.1" stroke="${p.accentOrange}" stroke-width="1.4"/>`,
+  <path d="M3.6 7.8L12 3.4L20.4 7.8C20.6 11.4 20.6 14.9 20.3 16.6L12 21L3.7 16.6C3.4 14.9 3.4 11.4 3.6 7.8Z" stroke="${p.accentGreen}" stroke-width="1.28"/>
+  <path d="M3.9 8L12 12.2L20.1 8M12 12.3L12 20.8M7.8 5.6L16 10" stroke="${p.accentGreen}" stroke-width="1.18"/>`,
     lock: `
-      <path d="M6.4 11 Q12 10.6 17.6 11 Q17.9 15.2 17.6 19.3 Q12 19.7 6.4 19.3 Q6.1 15.2 6.4 11 Z" stroke="${p.muted}" stroke-width="1.65" fill="${p.folderFill}"/>
-      <path d="M8.5 10.9 L8.5 8.1 Q8.5 4.8 12 4.8 Q15.5 4.8 15.5 8.1 L15.5 10.9" stroke="${p.muted}" stroke-width="1.65"/>
-      <circle cx="12" cy="15" r="1.2" fill="${p.accentOrange}"/>`,
+  <path d="M5.1 10.8C9.8 10.3 14.4 10.3 18.9 10.8C19.3 14.5 19.2 18 18.8 20.3C14.3 20.8 9.6 20.8 5.2 20.3C4.8 18 4.8 14.5 5.1 10.8Z" stroke="${p.muted}" stroke-width="1.28"/>
+  <path d="M7.8 10.7L7.8 7.5C7.8 4.3 9.7 3.1 12 3.1C14.3 3.1 16.2 4.3 16.2 7.5L16.2 10.7" stroke="${p.muted}" stroke-width="1.28"/>
+  <path d="M12 14.6L12 16.7" stroke="${p.accentOrange}" stroke-width="1.35"/>`,
     git: `
-      <circle cx="7.5" cy="6.6" r="1.8" stroke="${p.accentCoral}" stroke-width="1.6"/>
-      <circle cx="7.5" cy="17.4" r="1.8" stroke="${p.accentCoral}" stroke-width="1.6"/>
-      <circle cx="16.5" cy="10.4" r="1.8" stroke="${p.accentCoral}" stroke-width="1.6"/>
-      <path d="M7.5 8.5 L7.5 15.5 M9.3 6.9 Q13.8 7.3 15.4 9" stroke="${p.accentCoral}" stroke-width="1.6"/>`,
+  <circle cx="6.8" cy="5.5" r="2.1" stroke="${p.accentCoral}" stroke-width="1.28"/>
+  <circle cx="6.8" cy="18.5" r="2.1" stroke="${p.accentCoral}" stroke-width="1.28"/>
+  <circle cx="17.5" cy="9.8" r="2.1" stroke="${p.accentCoral}" stroke-width="1.28"/>
+  <path d="M6.8 7.7L6.8 16.3M8.9 5.9C13.5 6.3 15.1 7.1 16.2 8.1" stroke="${p.accentCoral}" stroke-width="1.28"/>`,
     docker: `
-      <path d="M3.6 13.3 Q11.8 13.1 19.5 12.8 Q20.4 12.7 20.6 11.4 Q19.2 11.1 18.6 11.8 Q17.5 16.9 11.2 17.5 Q4.7 17.8 3.6 13.3 Z" stroke="${p.accentBlue}" stroke-width="1.6" fill="${p.folderFill}"/>
-      <path d="M6.6 10.8 L8.7 10.8 L8.7 12.8 M9.7 10.8 L11.8 10.8 L11.8 12.8 M12.8 10.8 L14.9 10.8 L14.9 12.8 M9.7 8.4 L11.8 8.4 L11.8 10.4 M12.8 8.4 L14.9 8.4 L14.9 10.4" stroke="${p.accentCyan}" stroke-width="1.4"/>`,
+  <path d="M2.2 13.4C8.9 13.2 15.1 13 20.5 12.5C21.6 12.3 22 10.8 21.1 10C20.2 10.4 19.6 11.2 19.4 12.1C18.5 17.5 12.2 18.9 7.2 18.2C3.8 17.7 2.4 15.8 2.2 13.4Z" stroke="${p.accentBlue}" stroke-width="1.28"/>
+  <path d="M5.7 10.3L8.2 10.3L8.2 12.6M9.5 10.3L12 10.3L12 12.6M13.3 10.3L15.8 10.3L15.8 12.6M9.5 7.4L12 7.4L12 9.7M13.3 7.4L15.8 7.4L15.8 9.7" stroke="${p.accentCyan}" stroke-width="1.18"/>`,
     shell: `
-      <path d="M4.2 5.4 Q12 5 19.8 5.4 Q20.1 12 19.8 18.6 Q12 19 4.2 18.6 Q3.9 12 4.2 5.4 Z" stroke="${p.accentGreen}" stroke-width="1.6" fill="${p.folderFill}"/>
-      <path d="M7.6 9.5 L10.7 12 L7.6 14.5 M12.2 14.6 L16.2 14.6" stroke="${p.ink}" stroke-width="1.6"/>`,
+  <path d="M2.8 4.8C8.9 4.3 15.3 4.3 21.2 4.8C21.6 9.8 21.5 15.2 21.1 19.2C15.1 19.7 8.8 19.7 2.9 19.2C2.5 15.1 2.5 9.8 2.8 4.8Z" stroke="${p.accentGreen}" stroke-width="1.28"/>
+  <path d="M6.9 9.2L10.6 12L6.9 14.8M12.5 15L17.1 15" stroke="${p.ink}" stroke-width="1.3"/>`,
     eslint: `
-      <path d="M12 4.3 L18.6 8.1 L18.6 15.9 L12 19.7 L5.4 15.9 L5.4 8.1 Z" stroke="${p.accentPurple}" stroke-width="1.6" fill="${p.folderFill}"/>
-      <path d="M12 8.2 L15.2 10 L15.2 14 L12 15.8 L8.8 14 L8.8 10 Z" stroke="${p.accentBlue}" stroke-width="1.45"/>`,
+  <path d="M12 2.9L20.1 7.5L20 16.5L12 21.1L4 16.5L3.9 7.5Z" stroke="${p.accentPurple}" stroke-width="1.28"/>
+  <path d="M12 7.5L15.9 9.7L15.9 14.3L12 16.5L8.1 14.3L8.1 9.7Z" stroke="${p.accentBlue}" stroke-width="1.2"/>`,
     prettier: `
-      <path d="M5.5 6.4 L15.5 6.4 M5.5 9.8 L12.5 9.8 M5.5 13.2 L17.2 13.2 M5.5 16.6 L10.8 16.6" stroke="${p.accentTeal}" stroke-width="1.75"/>
-      <path d="M15.1 9.8 L18.4 9.8 M13.4 16.6 L16.4 16.6" stroke="${p.accentPink}" stroke-width="1.75"/>`,
-    // 参考图第1行第3个手绘铅笔 -> stylelint / editor / draft
+  <path d="M4.2 5.6L15.6 5.6M4.2 9.8L12.1 9.8M4.2 14L17.9 14M4.2 18.2L10.2 18.2" stroke="${p.accentTeal}" stroke-width="1.35"/>
+  <path d="M15.1 9.8L19.6 9.8M13.4 18.2L17.3 18.2" stroke="${p.accentPink}" stroke-width="1.35"/>`,
+    // 参考图第 1 行第 3 个铅笔
     pencil: `
-      <path d="M15.4 4.6 Q16.8 4.4 17.9 5.5 L19.1 6.7 Q19.9 7.8 19.1 8.8 L10 17.9 L5.2 19.2 L6.5 14.4 Z" stroke="${p.accentOrange}" stroke-width="1.65" fill="${p.folderFill}"/>
-      <path d="M13.5 6.6 L17.3 10.4 M6.7 14.5 L9.8 17.6" stroke="${p.ink}" stroke-width="1.4"/>`,
+  <path d="M15.7 3.7C17 3.2 18.2 3.8 19.2 4.8C20.2 5.8 20.8 7 20.3 8.3L9.5 19.1L3.9 20.4L5.2 14.8Z" stroke="${p.accentOrange}" stroke-width="1.28"/>
+  <path d="M13.6 5.9L18.1 10.4M5.6 15L9.1 18.5" stroke="${p.ink}" stroke-width="1.15"/>`,
     tsconfig: `
-      <path d="M4.6 4.7 Q12 4.3 19.4 4.7 Q19.7 12 19.4 19.3 Q12 19.7 4.6 19.3 Q4.3 12 4.6 4.7 Z" stroke="${p.accentBlue}" stroke-width="1.6" fill="${p.folderFill}"/>
-      <path d="M7.3 10.8 L11.5 10.8 M9.4 10.9 L9.4 16.2" stroke="${p.accentBlue}" stroke-width="1.55"/>
-      <circle cx="15.1" cy="14" r="1.9" stroke="${p.accentCyan}" stroke-width="1.45"/>`,
-    // 参考图第2行第1个手绘纸飞机 -> http / request / api
+  <path d="M2.8 6.8C5.6 6.5 8.8 6.5 11.4 6.8M7.1 6.8C6.9 10.6 7 14.6 7.2 18.2" stroke="${p.accentBlue}" stroke-width="1.32"/>
+  <circle cx="16.4" cy="14" r="3" stroke="${p.accentCyan}" stroke-width="1.22"/>
+  <path d="M16.4 9.5L16.4 10.9M16.4 17.1L16.4 18.5M11.9 14L13.3 14M19.5 14L20.9 14" stroke="${p.accentCyan}" stroke-width="1.2"/>`,
+    // 参考图第 2 行第 1 个纸飞机
     http: `
-      <path d="M3.8 12.1 L19.9 5.3 L15.7 18.6 L11.7 14.3 Z" stroke="${p.accentTeal}" stroke-width="1.65" fill="${p.folderFill}"/>
-      <path d="M19.6 5.6 L10.3 13.7 L10.8 17.5 L12.9 15.2" stroke="${p.accentBlue}" stroke-width="1.45"/>`,
+  <path d="M2.4 11.9C8.6 9.1 15.1 6.4 21.4 4.1C19.5 9.8 17.7 15.1 16 19.9L11.5 14.5Z" stroke="${p.accentTeal}" stroke-width="1.28"/>
+  <path d="M21 4.4L10 13.9L10.6 18.5L13.1 15.8" stroke="${p.accentBlue}" stroke-width="1.18"/>`,
 
     // 媒体 & 资源
     image: `
-      <path d="M4.2 5.4 Q12 5 19.8 5.4 Q20.1 12 19.8 18.6 Q12 19 4.2 18.6 Q3.9 12 4.2 5.4 Z" stroke="${p.accentPink}" stroke-width="1.6" fill="${p.folderFill}"/>
-      <circle cx="9.1" cy="9.5" r="1.4" stroke="${p.accentYellow}" stroke-width="1.45"/>
-      <path d="M5.6 17 L9.8 12.6 L12.9 15.3 L15.4 12.4 L18.5 16.9" stroke="${p.accentPink}" stroke-width="1.55"/>`,
+  <path d="M2.8 4.8C8.9 4.3 15.3 4.3 21.2 4.8C21.6 9.8 21.5 15.2 21.1 19.2C15.1 19.7 8.8 19.7 2.9 19.2C2.5 15.1 2.5 9.8 2.8 4.8Z" stroke="${p.accentPink}" stroke-width="1.28"/>
+  <circle cx="8.6" cy="9.1" r="1.55" stroke="${p.accentYellow}" stroke-width="1.2"/>
+  <path d="M4.2 17.4L9.2 12.2L12.7 15.4L15.6 12L19.6 17.2" stroke="${p.accentPink}" stroke-width="1.25"/>`,
     svg: `
-      <path d="M5.4 17.5 Q7.2 7.2 12 6.7 Q16.8 7.2 18.6 17.5" stroke="${p.accentYellow}" stroke-width="1.6"/>
-      <path d="M6.4 6.7 L17.6 6.7" stroke="${p.muted}" stroke-width="1.4"/>
-      <circle cx="12" cy="6.7" r="1.4" fill="${p.accentOrange}"/>
-      <circle cx="5.4" cy="17.5" r="1.3" stroke="${p.accentYellow}" stroke-width="1.4"/>
-      <circle cx="18.6" cy="17.5" r="1.3" stroke="${p.accentYellow}" stroke-width="1.4"/>`,
+  <path d="M4.1 18.4C6.2 7 11.4 6.1 12 6.1C12.6 6.1 17.8 7 19.9 18.4M5.4 6.1L18.6 6.1" stroke="${p.accentYellow}" stroke-width="1.28"/>
+  <circle cx="12" cy="6.1" r="1.5" stroke="${p.accentOrange}" stroke-width="1.25"/>
+  <circle cx="4.1" cy="18.4" r="1.4" stroke="${p.accentYellow}" stroke-width="1.2"/>
+  <circle cx="19.9" cy="18.4" r="1.4" stroke="${p.accentYellow}" stroke-width="1.2"/>`,
     font: `
-      <path d="M5.2 17.8 L9.1 6.4 L13 17.8 M6.6 14 L11.6 14" stroke="${p.accentCoral}" stroke-width="1.65"/>
-      <path d="M15.1 12.6 Q16.8 11.4 18.3 12.6 L18.3 17.7 M18.3 14.9 Q15.3 14.6 15 16.4 Q15 17.9 16.9 17.7 Q17.9 17.6 18.3 16.8" stroke="${p.ink}" stroke-width="1.55"/>`,
-    // 参考图第2行第2个手绘麦克风 -> audio
+  <path d="M3.6 18.8L8.4 5.2L13.2 18.8M5.4 14.2L11.4 14.2" stroke="${p.accentCoral}" stroke-width="1.32"/>
+  <path d="M15.4 12.2C17.2 10.7 19.4 11.3 19.6 13.6L19.6 18.8M19.5 15.2C15.8 14.8 14.8 16.5 15.2 18C15.6 19.2 17.8 19.1 19.5 17.7" stroke="${p.ink}" stroke-width="1.25"/>`,
+    // 参考图第 2 行第 2 个麦克风
     audio: `
-      <path d="M9.6 7 Q9.6 4.3 12 4.3 Q14.4 4.3 14.4 7 L14.4 11.8 Q14.4 14.4 12 14.4 Q9.6 14.4 9.6 11.8 Z" stroke="${p.accentPurple}" stroke-width="1.6" fill="${p.folderFill}"/>
-      <path d="M7.2 11.6 Q7.4 16.7 12 16.7 Q16.6 16.7 16.8 11.6 M12 16.8 L12 19.7 M9.2 19.8 L14.8 19.8" stroke="${p.accentPurple}" stroke-width="1.6"/>`,
+  <path d="M9.1 6.7C9.1 3.7 10.3 2.9 12 2.9C13.7 2.9 14.9 3.7 14.9 6.7L14.9 11.8C14.9 14.5 13.7 15.3 12 15.3C10.3 15.3 9.1 14.5 9.1 11.8Z" stroke="${p.accentPurple}" stroke-width="1.28"/>
+  <path d="M6.3 11.4C6.5 16.8 9.2 18 12 18C14.8 18 17.5 16.8 17.7 11.4M12 18.1L12 21.1M8.6 21.2L15.4 21.2" stroke="${p.accentPurple}" stroke-width="1.28"/>`,
     video: `
-      <path d="M4.2 6.1 Q12 5.7 19.8 6.1 Q20.1 12 19.8 17.9 Q12 18.3 4.2 17.9 Q3.9 12 4.2 6.1 Z" stroke="${p.accentCoral}" stroke-width="1.6" fill="${p.folderFill}"/>
-      <path d="M10.1 9.2 L15.5 12 L10.1 14.8 Z" stroke="${p.accentCoral}" stroke-width="1.55"/>`,
+  <path d="M2.8 5.2C8.9 4.7 15.3 4.7 21.2 5.2C21.6 10 21.5 14.8 21.1 18.8C15.1 19.3 8.8 19.3 2.9 18.8C2.5 14.8 2.5 10 2.8 5.2Z" stroke="${p.accentCoral}" stroke-width="1.28"/>
+  <path d="M9.6 8.6L16.3 12L9.6 15.4Z" stroke="${p.accentCoral}" stroke-width="1.25"/>`,
     archive: `
-      <path d="M5.4 5.2 Q12 4.8 18.6 5.2 Q18.9 12 18.6 18.8 Q12 19.2 5.4 18.8 Q5.1 12 5.4 5.2 Z" stroke="${p.accentOrange}" stroke-width="1.6" fill="${p.folderFill}"/>
-      <path d="M12 5.4 L12 14.6" stroke="${p.accentYellow}" stroke-width="1.6" stroke-dasharray="1.6 1.8"/>
-      <rect x="10.4" y="13.8" width="3.2" height="2.8" rx="0.8" stroke="${p.ink}" stroke-width="1.4"/>`,
-    pdf: sketchPageBase(
-      p,
+  <path d="M4.2 3.8C9.3 3.4 14.7 3.4 19.8 3.8C20.2 9.2 20.1 15 19.7 20.1C14.6 20.6 9.3 20.6 4.3 20.1C3.9 15 3.9 9.2 4.2 3.8Z" stroke="${p.accentOrange}" stroke-width="1.28"/>
+  <path d="M12 4L12 14.2" stroke="${p.accentYellow}" stroke-width="1.3" stroke-dasharray="1.6 2"/>
+  <path d="M10.1 14.1C11.4 13.9 12.6 13.9 13.9 14.1L13.8 17.4C12.6 17.6 11.4 17.6 10.2 17.4Z" stroke="${p.ink}" stroke-width="1.2"/>`,
+    pdf: sketchPage(
       p.accentCoral,
-      `<path d="M9 14.4 Q12.3 11.1 14.8 14.4 Q12.5 16.4 9.4 15.3" stroke="${p.accentCoral}" stroke-width="1.5"/>`
+      `<path d="M8.4 14.9C11.4 10.6 14.1 11.1 14.8 14.6C13.1 16.5 9.8 16.3 8.4 14.9Z" stroke="${p.accentCoral}" stroke-width="1.2"/>`
     ),
   };
 
-  // 语义化文件夹图标（闭合 + 展开）
+  // 语义化文件夹（直接沿用参考 SVG 1/2 骨架 + 克制的主题色与极简符号）
   const folderTypes = [
     ['src', p.accentBlue],
     ['components', p.accentTeal],
@@ -388,15 +373,13 @@ function buildIconSvgs(p) {
   ];
 
   for (const [name, stroke] of folderTypes) {
-    icons[`folder-${name}`] = sketchFolderBase(p, {
+    icons[`folder-${name}`] = sketchFolder(stroke, {
       open: false,
-      stroke,
-      badge: folderBadgeIcon(name, p),
+      badge: folderTinyGlyph(name, p, false),
     });
-    icons[`folder-${name}-open`] = sketchFolderBase(p, {
+    icons[`folder-${name}-open`] = sketchFolder(stroke, {
       open: true,
-      stroke,
-      badge: folderBadgeIcon(name, p),
+      badge: folderTinyGlyph(name, p, true),
     });
   }
 
@@ -836,7 +819,7 @@ function main() {
   );
 
   console.log(
-    `[图标生成完成] 微彩手绘 (${colorCount} 枚 SVG), 单色手绘 Dark (${monoDarkCount} 枚 SVG) + Light (${monoLightCount} 枚 SVG)`
+    `[图标重构完成] 微彩手绘 (${colorCount} 枚 SVG), 单色手绘 Dark (${monoDarkCount} 枚 SVG) + Light (${monoLightCount} 枚 SVG)`
   );
 }
 

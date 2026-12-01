@@ -55,6 +55,18 @@
     "folder-src-open-light": {
       "iconPath": "./sketch-mono-light/folder-src-open.svg"
     },
+    "folder-html": {
+      "iconPath": "./sketch-mono-dark/folder-html.svg"
+    },
+    "folder-html-light": {
+      "iconPath": "./sketch-mono-light/folder-html.svg"
+    },
+    "folder-html-open": {
+      "iconPath": "./sketch-mono-dark/folder-html-open.svg"
+    },
+    "folder-html-open-light": {
+      "iconPath": "./sketch-mono-light/folder-html-open.svg"
+    },
     "folder-components": {
       "iconPath": "./sketch-mono-dark/folder-components.svg"
     },
@@ -79,6 +91,18 @@
     "folder-views-open-light": {
       "iconPath": "./sketch-mono-light/folder-views-open.svg"
     },
+    "folder-layout": {
+      "iconPath": "./sketch-mono-dark/folder-layout.svg"
+    },
+    "folder-layout-light": {
+      "iconPath": "./sketch-mono-light/folder-layout.svg"
+    },
+    "folder-layout-open": {
+      "iconPath": "./sketch-mono-dark/folder-layout-open.svg"
+    },
+    "folder-layout-open-light": {
+      "iconPath": "./sketch-mono-light/folder-layout-open.svg"
+    },
     "folder-api": {
       "iconPath": "./sketch-mono-dark/folder-api.svg"
     },
@@ -91,6 +115,18 @@
     "folder-api-open-light": {
       "iconPath": "./sketch-mono-light/folder-api-open.svg"
     },
+    "folder-public": {
+      "iconPath": "./sketch-mono-dark/folder-public.svg"
+    },
+    "folder-public-light": {
+      "iconPath": "./sketch-mono-light/folder-public.svg"
+    },
+    "folder-public-open": {
+      "iconPath": "./sketch-mono-dark/folder-public-open.svg"
+    },
+    "folder-public-open-light": {
+      "iconPath": "./sketch-mono-light/folder-public-open.svg"
+    },
     "folder-utils": {
       "iconPath": "./sketch-mono-dark/folder-utils.svg"
     },
@@ -102,6 +138,30 @@
     },
     "folder-utils-open-light": {
       "iconPath": "./sketch-mono-light/folder-utils-open.svg"
+    },
+    "folder-lib": {
+      "iconPath": "./sketch-mono-dark/folder-lib.svg"
+    },
+    "folder-lib-light": {
+      "iconPath": "./sketch-mono-light/folder-lib.svg"
+    },
+    "folder-lib-open": {
+      "iconPath": "./sketch-mono-dark/folder-lib-open.svg"
+    },
+    "folder-lib-open-light": {
+      "iconPath": "./sketch-mono-light/folder-lib-open.svg"
+    },
+    "folder-plugins": {
+      "iconPath": "./sketch-mono-dark/folder-plugins.svg"
+    },
+    "folder-plugins-light": {
+      "iconPath": "./sketch-mono-light/folder-plugins.svg"
+    },
+    "folder-plugins-open": {
+      "iconPath": "./sketch-mono-dark/folder-plugins-open.svg"
+    },
+    "folder-plugins-open-light": {
+      "iconPath": "./sketch-mono-light/folder-plugins-open.svg"
     },
     "folder-assets": {
       "iconPath": "./sketch-mono-dark/folder-assets.svg"
@@ -533,6 +593,7 @@
     "src": "folder-src",
     "source": "folder-src",
     "app": "folder-src",
+    "html": "folder-html",
     "components": "folder-components",
     "component": "folder-components",
     "ui": "folder-components",
@@ -540,7 +601,8 @@
     "views": "folder-views",
     "view": "folder-views",
     "pages": "folder-views",
-    "layouts": "folder-views",
+    "layout": "folder-layout",
+    "layouts": "folder-layout",
     "api": "folder-api",
     "apis": "folder-api",
     "service": "folder-api",
@@ -550,16 +612,19 @@
     "utils": "folder-utils",
     "util": "folder-utils",
     "helpers": "folder-utils",
-    "lib": "folder-utils",
     "common": "folder-utils",
     "shared": "folder-utils",
+    "lib": "folder-lib",
+    "libs": "folder-lib",
+    "plugins": "folder-plugins",
+    "plugin": "folder-plugins",
     "assets": "folder-assets",
     "static": "folder-assets",
-    "public": "folder-assets",
     "media": "folder-assets",
     "images": "folder-assets",
     "img": "folder-assets",
     "icons": "folder-assets",
+    "public": "folder-public",
     "styles": "folder-styles",
     "style": "folder-styles",
     "css": "folder-styles",
@@ -606,6 +671,7 @@
     "src": "folder-src-open",
     "source": "folder-src-open",
     "app": "folder-src-open",
+    "html": "folder-html-open",
     "components": "folder-components-open",
     "component": "folder-components-open",
     "ui": "folder-components-open",
@@ -613,7 +679,8 @@
     "views": "folder-views-open",
     "view": "folder-views-open",
     "pages": "folder-views-open",
-    "layouts": "folder-views-open",
+    "layout": "folder-layout-open",
+    "layouts": "folder-layout-open",
     "api": "folder-api-open",
     "apis": "folder-api-open",
     "service": "folder-api-open",
@@ -623,16 +690,19 @@
     "utils": "folder-utils-open",
     "util": "folder-utils-open",
     "helpers": "folder-utils-open",
-    "lib": "folder-utils-open",
     "common": "folder-utils-open",
     "shared": "folder-utils-open",
+    "lib": "folder-lib-open",
+    "libs": "folder-lib-open",
+    "plugins": "folder-plugins-open",
+    "plugin": "folder-plugins-open",
     "assets": "folder-assets-open",
     "static": "folder-assets-open",
-    "public": "folder-assets-open",
     "media": "folder-assets-open",
     "images": "folder-assets-open",
     "img": "folder-assets-open",
     "icons": "folder-assets-open",
+    "public": "folder-public-open",
     "styles": "folder-styles-open",
     "style": "folder-styles-open",
     "css": "folder-styles-open",
@@ -820,6 +890,8 @@
     ".env.local": "env",
     ".env.development": "env",
     ".env.production": "env",
+    ".env.staging": "env",
+    ".env.test": "env",
     ".env.example": "env",
     "readme.md": "readme",
     "readme.txt": "readme",
@@ -880,6 +952,7 @@
       "src": "folder-src-light",
       "source": "folder-src-light",
       "app": "folder-src-light",
+      "html": "folder-html-light",
       "components": "folder-components-light",
       "component": "folder-components-light",
       "ui": "folder-components-light",
@@ -887,7 +960,8 @@
       "views": "folder-views-light",
       "view": "folder-views-light",
       "pages": "folder-views-light",
-      "layouts": "folder-views-light",
+      "layout": "folder-layout-light",
+      "layouts": "folder-layout-light",
       "api": "folder-api-light",
       "apis": "folder-api-light",
       "service": "folder-api-light",
@@ -897,16 +971,19 @@
       "utils": "folder-utils-light",
       "util": "folder-utils-light",
       "helpers": "folder-utils-light",
-      "lib": "folder-utils-light",
       "common": "folder-utils-light",
       "shared": "folder-utils-light",
+      "lib": "folder-lib-light",
+      "libs": "folder-lib-light",
+      "plugins": "folder-plugins-light",
+      "plugin": "folder-plugins-light",
       "assets": "folder-assets-light",
       "static": "folder-assets-light",
-      "public": "folder-assets-light",
       "media": "folder-assets-light",
       "images": "folder-assets-light",
       "img": "folder-assets-light",
       "icons": "folder-assets-light",
+      "public": "folder-public-light",
       "styles": "folder-styles-light",
       "style": "folder-styles-light",
       "css": "folder-styles-light",
@@ -953,6 +1030,7 @@
       "src": "folder-src-open-light",
       "source": "folder-src-open-light",
       "app": "folder-src-open-light",
+      "html": "folder-html-open-light",
       "components": "folder-components-open-light",
       "component": "folder-components-open-light",
       "ui": "folder-components-open-light",
@@ -960,7 +1038,8 @@
       "views": "folder-views-open-light",
       "view": "folder-views-open-light",
       "pages": "folder-views-open-light",
-      "layouts": "folder-views-open-light",
+      "layout": "folder-layout-open-light",
+      "layouts": "folder-layout-open-light",
       "api": "folder-api-open-light",
       "apis": "folder-api-open-light",
       "service": "folder-api-open-light",
@@ -970,16 +1049,19 @@
       "utils": "folder-utils-open-light",
       "util": "folder-utils-open-light",
       "helpers": "folder-utils-open-light",
-      "lib": "folder-utils-open-light",
       "common": "folder-utils-open-light",
       "shared": "folder-utils-open-light",
+      "lib": "folder-lib-open-light",
+      "libs": "folder-lib-open-light",
+      "plugins": "folder-plugins-open-light",
+      "plugin": "folder-plugins-open-light",
       "assets": "folder-assets-open-light",
       "static": "folder-assets-open-light",
-      "public": "folder-assets-open-light",
       "media": "folder-assets-open-light",
       "images": "folder-assets-open-light",
       "img": "folder-assets-open-light",
       "icons": "folder-assets-open-light",
+      "public": "folder-public-open-light",
       "styles": "folder-styles-open-light",
       "style": "folder-styles-open-light",
       "css": "folder-styles-open-light",
@@ -1167,6 +1249,8 @@
       ".env.local": "env-light",
       ".env.development": "env-light",
       ".env.production": "env-light",
+      ".env.staging": "env-light",
+      ".env.test": "env-light",
       ".env.example": "env-light",
       "readme.md": "readme-light",
       "readme.txt": "readme-light",

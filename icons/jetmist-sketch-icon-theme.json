@@ -28,6 +28,12 @@
     "folder-src-open": {
       "iconPath": "./sketch/folder-src-open.svg"
     },
+    "folder-html": {
+      "iconPath": "./sketch/folder-html.svg"
+    },
+    "folder-html-open": {
+      "iconPath": "./sketch/folder-html-open.svg"
+    },
     "folder-components": {
       "iconPath": "./sketch/folder-components.svg"
     },
@@ -40,17 +46,41 @@
     "folder-views-open": {
       "iconPath": "./sketch/folder-views-open.svg"
     },
+    "folder-layout": {
+      "iconPath": "./sketch/folder-layout.svg"
+    },
+    "folder-layout-open": {
+      "iconPath": "./sketch/folder-layout-open.svg"
+    },
     "folder-api": {
       "iconPath": "./sketch/folder-api.svg"
     },
     "folder-api-open": {
       "iconPath": "./sketch/folder-api-open.svg"
     },
+    "folder-public": {
+      "iconPath": "./sketch/folder-public.svg"
+    },
+    "folder-public-open": {
+      "iconPath": "./sketch/folder-public-open.svg"
+    },
     "folder-utils": {
       "iconPath": "./sketch/folder-utils.svg"
     },
     "folder-utils-open": {
       "iconPath": "./sketch/folder-utils-open.svg"
+    },
+    "folder-lib": {
+      "iconPath": "./sketch/folder-lib.svg"
+    },
+    "folder-lib-open": {
+      "iconPath": "./sketch/folder-lib-open.svg"
+    },
+    "folder-plugins": {
+      "iconPath": "./sketch/folder-plugins.svg"
+    },
+    "folder-plugins-open": {
+      "iconPath": "./sketch/folder-plugins-open.svg"
     },
     "folder-assets": {
       "iconPath": "./sketch/folder-assets.svg"
@@ -272,6 +302,7 @@
     "src": "folder-src",
     "source": "folder-src",
     "app": "folder-src",
+    "html": "folder-html",
     "components": "folder-components",
     "component": "folder-components",
     "ui": "folder-components",
@@ -279,7 +310,8 @@
     "views": "folder-views",
     "view": "folder-views",
     "pages": "folder-views",
-    "layouts": "folder-views",
+    "layout": "folder-layout",
+    "layouts": "folder-layout",
     "api": "folder-api",
     "apis": "folder-api",
     "service": "folder-api",
@@ -289,16 +321,19 @@
     "utils": "folder-utils",
     "util": "folder-utils",
     "helpers": "folder-utils",
-    "lib": "folder-utils",
     "common": "folder-utils",
     "shared": "folder-utils",
+    "lib": "folder-lib",
+    "libs": "folder-lib",
+    "plugins": "folder-plugins",
+    "plugin": "folder-plugins",
     "assets": "folder-assets",
     "static": "folder-assets",
-    "public": "folder-assets",
     "media": "folder-assets",
     "images": "folder-assets",
     "img": "folder-assets",
     "icons": "folder-assets",
+    "public": "folder-public",
     "styles": "folder-styles",
     "style": "folder-styles",
     "css": "folder-styles",
@@ -345,6 +380,7 @@
     "src": "folder-src-open",
     "source": "folder-src-open",
     "app": "folder-src-open",
+    "html": "folder-html-open",
     "components": "folder-components-open",
     "component": "folder-components-open",
     "ui": "folder-components-open",
@@ -352,7 +388,8 @@
     "views": "folder-views-open",
     "view": "folder-views-open",
     "pages": "folder-views-open",
-    "layouts": "folder-views-open",
+    "layout": "folder-layout-open",
+    "layouts": "folder-layout-open",
     "api": "folder-api-open",
     "apis": "folder-api-open",
     "service": "folder-api-open",
@@ -362,16 +399,19 @@
     "utils": "folder-utils-open",
     "util": "folder-utils-open",
     "helpers": "folder-utils-open",
-    "lib": "folder-utils-open",
     "common": "folder-utils-open",
     "shared": "folder-utils-open",
+    "lib": "folder-lib-open",
+    "libs": "folder-lib-open",
+    "plugins": "folder-plugins-open",
+    "plugin": "folder-plugins-open",
     "assets": "folder-assets-open",
     "static": "folder-assets-open",
-    "public": "folder-assets-open",
     "media": "folder-assets-open",
     "images": "folder-assets-open",
     "img": "folder-assets-open",
     "icons": "folder-assets-open",
+    "public": "folder-public-open",
     "styles": "folder-styles-open",
     "style": "folder-styles-open",
     "css": "folder-styles-open",
@@ -559,6 +599,8 @@
     ".env.local": "env",
     ".env.development": "env",
     ".env.production": "env",
+    ".env.staging": "env",
+    ".env.test": "env",
     ".env.example": "env",
     "readme.md": "readme",
     "readme.txt": "readme",

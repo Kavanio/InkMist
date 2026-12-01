@@ -1,6 +1,6 @@
 # 自定义调色与发布指南（小白手册）
 
-这份手册帮助你快速微调 **JetMist New Dark** 和 **JetMist Darcula**，并改成你自己的名字开源发布。
+这份手册帮助你快速微调 **InkMist Dark** 和 **InkMist Darcula**，并改成你自己的名字开源发布。
 
 ---
 
@@ -8,7 +8,7 @@
 
 在对应主题 JSON 里按十六进制色值查找替换，即可成片调整风格：
 
-| 用途 | JetMist New Dark | JetMist Darcula |
+| 用途 | InkMist Dark | InkMist Darcula |
 | --- | --- | --- |
 | 外壳（侧边栏 / 标题栏 / 状态栏） | `#22252d` | `#3c3f41` |
 | 主编辑区背景 | `#292d36` | `#2b2b2b` |
@@ -34,7 +34,7 @@
 1. 在原窗口启动预览：
    - **macOS**：按 **`Fn + F5`**，或点左侧「运行和调试」图标 -> 点击左上角绿色播放按钮 **`预览主题 (Launch Theme)`**。
    - **Windows / Linux**：按 **`F5`**。
-2. 在新窗口中按 `Cmd + K` 再按 `Cmd + T`，切换 **JetMist New Dark** 或 **JetMist Darcula** 查看 `preview/` 里的代码效果。
+2. 在新窗口中按 `Cmd + K` 再按 `Cmd + T`，切换 **InkMist Dark** 或 **InkMist Darcula** 查看 `preview/` 里的代码效果。
 3. 想查某个词对应哪个颜色字段：把光标放到该词上，按 `Cmd + Shift + P` 运行 **`Developer: Inspect Editor Tokens and Scopes`**。
    - 看到 **`semantic token type`** 时，优先在 `semanticTokenColors` 里修改。
    - 看到 **`textmate scopes`** 时，在 `tokenColors` 里找对应 `scope` 修改。
@@ -64,7 +64,7 @@ pnpm run package
 
 ### B. 开源到 GitHub
 ```bash
-git remote add origin https://github.com/<你的用户名>/<你的仓库名>.git
+git remote add origin https://github.com/Kavanio/InkMist.git
 git push -u origin main
 ```
 

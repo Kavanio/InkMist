@@ -1,6 +1,6 @@
 {
   "$schema": "vscode://schemas/color-theme",
-  "name": "JetMist New Dark",
+  "name": "InkMist Dark",
   "type": "dark",
   "semanticHighlighting": true,
   "colors": {

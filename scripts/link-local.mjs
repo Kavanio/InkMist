@@ -49,7 +49,7 @@ if (action === 'link') {
 
   fs.symlinkSync(rootDir, targetPath, 'dir');
   console.log(`[链接成功] ${targetPath} -> ${rootDir}`);
-  console.log('接下来在任意 VS Code 窗口按 Cmd+Shift+P 执行 "Developer: Reload Window"，再按 Cmd+K Cmd+T 选择 "JetMist New Dark" 即可日常自用与实时调色。');
+  console.log('接下来在任意 VS Code 窗口按 Cmd+Shift+P 执行 "Developer: Reload Window"，再按 Cmd+K Cmd+T 选择 "InkMist Dark" 即可日常自用与实时调色。');
   process.exit(0);
 }
 

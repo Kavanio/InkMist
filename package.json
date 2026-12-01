@@ -1,7 +1,7 @@
 {
-  "name": "jetmist-theme",
-  "displayName": "JetMist Theme",
-  "description": "灵感源自 JetBrains New UI Dark 与经典 Darcula 的柔和深色主题（支持 VS Code / Cursor 等编辑器）。",
+  "name": "inkmist-theme",
+  "displayName": "InkMist",
+  "description": "墨雾主题（InkMist）— 灵感源自 JetBrains New UI 的护眼柔雾深色 VS Code 主题，内置手绘极简双变体文件图标与 6 级彩虹引导线。",
   "version": "0.1.0",
   "publisher": "butvan",
   "license": "MIT",
@@ -13,26 +13,27 @@
     "Themes"
   ],
   "keywords": [
+    "inkmist",
     "theme",
     "color-theme",
     "icon-theme",
     "file-icon-theme",
+    "sketch",
+    "hand-drawn",
     "dark",
     "jetbrains",
-    "intellij",
     "darcula",
     "new-ui",
-    "idea",
     "eye-care"
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/butvan/jetmist-theme.git"
+    "url": "https://github.com/Kavanio/InkMist.git"
   },
   "bugs": {
-    "url": "https://github.com/butvan/jetmist-theme/issues"
+    "url": "https://github.com/Kavanio/InkMist/issues"
   },
-  "homepage": "https://github.com/butvan/jetmist-theme#readme",
+  "homepage": "https://github.com/Kavanio/InkMist#readme",
   "galleryBanner": {
     "color": "#1e1f22",
     "theme": "dark"
@@ -40,36 +41,36 @@
   "contributes": {
     "themes": [
       {
-        "label": "JetMist New Dark",
+        "label": "InkMist Dark",
         "uiTheme": "vs-dark",
-        "path": "./themes/jetmist-new-dark-color-theme.json"
+        "path": "./themes/inkmist-dark-color-theme.json"
       },
       {
-        "label": "JetMist Darcula",
+        "label": "InkMist Darcula",
         "uiTheme": "vs-dark",
-        "path": "./themes/jetmist-darcula-color-theme.json"
+        "path": "./themes/inkmist-darcula-color-theme.json"
       }
     ],
     "iconThemes": [
       {
-        "id": "jetmist-sketch-icons",
-        "label": "JetMist Sketch Icons",
-        "path": "./icons/jetmist-sketch-icon-theme.json"
+        "id": "inkmist-sketch-icons",
+        "label": "InkMist Sketch",
+        "path": "./icons/inkmist-sketch-icon-theme.json"
       },
       {
-        "id": "jetmist-sketch-mono-icons",
-        "label": "JetMist Sketch Mono",
-        "path": "./icons/jetmist-sketch-mono-icon-theme.json"
+        "id": "inkmist-sketch-mono-icons",
+        "label": "InkMist Sketch Mono",
+        "path": "./icons/inkmist-sketch-mono-icon-theme.json"
       }
     ],
     "commands": [
       {
-        "command": "jetmist.applyRecommendedSettings",
-        "title": "JetMist: 一键应用文件树与彩虹引导配置"
+        "command": "inkmist.applyRecommendedSettings",
+        "title": "InkMist: 一键应用文件树与彩虹引导配置"
       },
       {
-        "command": "jetmist.resetRecommendedSettings",
-        "title": "JetMist: 恢复默认文件树与样式配置"
+        "command": "inkmist.resetRecommendedSettings",
+        "title": "InkMist: 恢复默认文件树与样式配置"
       }
     ]
   },

@@ -876,12 +876,12 @@ function main() {
   const monoManifest = buildThemeManifest('sketch-mono-dark', 'sketch-mono-light');
 
   fs.writeFileSync(
-    path.join(iconsDir, 'jetmist-sketch-icon-theme.json'),
+    path.join(iconsDir, 'inkmist-sketch-icon-theme.json'),
     `${JSON.stringify(colorManifest, null, 2)}\n`,
     'utf8'
   );
   fs.writeFileSync(
-    path.join(iconsDir, 'jetmist-sketch-mono-icon-theme.json'),
+    path.join(iconsDir, 'inkmist-sketch-mono-icon-theme.json'),
     `${JSON.stringify(monoManifest, null, 2)}\n`,
     'utf8'
   );

@@ -56,7 +56,7 @@ async function applySettings({ withRainbowCss }) {
 
   if (!withRainbowCss) {
     vscode.window.showInformationMessage(
-      'JetMist: 已写入原生文件树布局（缩进 14px、常驻竖线、父目录吸顶）与 6 级彩虹括号竖线配置。'
+      'InkMist: 已写入原生文件树布局（缩进 14px、常驻竖线、父目录吸顶）与 6 级彩虹括号竖线配置。'
     );
     return;
   }
@@ -68,7 +68,7 @@ async function applySettings({ withRainbowCss }) {
   const customUiExt = vscode.extensions.getExtension(CUSTOM_UI_EXT_ID);
   if (customUiExt) {
     const action = await vscode.window.showInformationMessage(
-      'JetMist: 已写入 6 级彩虹文件树竖线与微圆角选中行样式，重载 Custom UI Style 后立即生效。',
+      'InkMist: 已写入 6 级彩虹文件树竖线与微圆角选中行样式，重载 Custom UI Style 后立即生效。',
       '立即重载 UI 样式'
     );
     if (action === '立即重载 UI 样式') {
@@ -76,7 +76,7 @@ async function applySettings({ withRainbowCss }) {
     }
   } else {
     const action = await vscode.window.showInformationMessage(
-      'JetMist: 原生配置与彩虹文件树样式已写入 settings.json；要渲染左侧 6 级彩色竖线，需安装扩展 Custom UI Style。',
+      'InkMist: 原生配置与彩虹文件树样式已写入 settings.json；要渲染左侧 6 级彩色竖线，需安装扩展 Custom UI Style。',
       '去安装 Custom UI Style'
     );
     if (action === '去安装 Custom UI Style') {
@@ -106,12 +106,12 @@ async function resetSettings() {
     );
   }
 
-  vscode.window.showInformationMessage('JetMist: 已清理并恢复默认文件树与样式配置。');
+  vscode.window.showInformationMessage('InkMist: 已清理并恢复默认文件树与样式配置。');
 }
 
 function activate(context) {
   const applyCmd = vscode.commands.registerCommand(
-    'jetmist.applyRecommendedSettings',
+    'inkmist.applyRecommendedSettings',
     async () => {
       const choice = await vscode.window.showQuickPick(
         [
@@ -127,7 +127,7 @@ function activate(context) {
           },
         ],
         {
-          placeHolder: '选择要应用的 JetMist 界面与文件树优化方案',
+          placeHolder: '选择要应用的 InkMist 界面与文件树优化方案',
           ignoreFocusOut: true,
         }
       );
@@ -136,18 +136,18 @@ function activate(context) {
       try {
         await applySettings({ withRainbowCss: choice.withRainbowCss });
       } catch (error) {
-        vscode.window.showErrorMessage(`JetMist 配置写入失败: ${error.message}`);
+        vscode.window.showErrorMessage(`InkMist 配置写入失败: ${error.message}`);
       }
     }
   );
 
   const resetCmd = vscode.commands.registerCommand(
-    'jetmist.resetRecommendedSettings',
+    'inkmist.resetRecommendedSettings',
     async () => {
       try {
         await resetSettings();
       } catch (error) {
-        vscode.window.showErrorMessage(`JetMist 配置清理失败: ${error.message}`);
+        vscode.window.showErrorMessage(`InkMist 配置清理失败: ${error.message}`);
       }
     }
   );

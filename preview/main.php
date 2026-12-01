@@ -1,2 +1,2 @@
 <?php
-echo "JetMist";
+echo "InkMist";

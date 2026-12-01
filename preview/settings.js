@@ -1,1 +1,1 @@
-export default { theme: "JetMist" };
+export default { theme: "InkMist" };

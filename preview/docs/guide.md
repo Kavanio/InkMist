@@ -1,3 +1,3 @@
 # Guide
 
-JetMist icon showcase.
+InkMist icon showcase.

@@ -1,3 +1,3 @@
 fn main() {
-    println!("JetMist");
+    println!("InkMist");
 }

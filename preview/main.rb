@@ -1,1 +1,1 @@
-puts "JetMist"
+puts "InkMist"

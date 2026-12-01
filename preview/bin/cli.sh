@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-echo "JetMist CLI"
+echo "InkMist CLI"

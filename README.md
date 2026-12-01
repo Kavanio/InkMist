@@ -1,86 +1,89 @@
+<div align="center">
+
 # InkMist Theme
 
-> **Ink（手绘墨线）× Mist（柔雾护眼）** —— 一款兼具 JetBrains 经典结构感与手绘温度的 VS Code / Cursor 深色主题套装。
+**English** | [简体中文](README.zh-CN.md)
 
-**InkMist** 将柔和低饱和的深灰蓝工作台、清透粉彩的语法高亮，以及一套原创**手绘极简线条文件图标**融为一体，在长时间编码中兼顾高辨识度与护眼舒适感。
+> **Ink (Hand-drawn Line Art) × Mist (Soft Eye-Care Dark)** — A cozy JetBrains-inspired VS Code / Cursor theme pack combining eye-friendly pastel syntax, hand-drawn sketch file icons, and 6-level rainbow indent guides.
 
-![InkMist 主题总览](assets/preview-template.jpg)
+[![Latest Release](https://img.shields.io/github/v/release/Kavanio/InkMist?style=flat-square&color=6cb6ff)](https://github.com/Kavanio/InkMist/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-a5d678.svg?style=flat-square)](LICENSE)
 
-## ✨ 核心亮点
+</div>
 
-- 🎨 **双套护眼深色主题**：提供源自 JetBrains New UI 的 **InkMist Dark** 与致敬经典的 **InkMist Darcula**，覆盖编辑器、语义高亮、Vue/React/TS/Java/CSS/SCSS 及终端配色。
-- ✏️ **原创手绘风文件图标**：内置 **InkMist Sketch**（柔和淡彩手绘）与 **InkMist Sketch Mono**（纯单色线稿，自适应明暗背景），覆盖 100+ 种语言、配置文件与语义化目录角标。
-- 🌈 **深层目录与代码清晰引导**：内置 6 级彩虹括号与层级竖线配色、所在层高亮文件树竖线与父目录吸顶栏，并提供一键命令快速启用完整彩虹文件树引导。
-- ⚡ **开箱即用**：同一扩展同时提供颜色主题与文件图标主题，支持 VS Code、Cursor 等兼容编辑器。
+![InkMist Overview](assets/preview-template.jpg)
 
-## 📸 效果预览（Preview）
+## ✨ Highlights
 
-### 1. Vue `<template>` 模板与手绘文件图标体系
-- **直观区分标签类型**：`<section>` / `<header>` / `<button>` 等原生 HTML 标签呈**珊瑚红**，`<InkBadge>` / `<SketchCard>` / `<Transition>` 等 Vue 组件标签呈**青碧绿**，指令（`v-model.trim`、`v-if`、`v-for`、`@click.stop.prevent`、`#header`）呈**暖杏橙/青色**，复杂模板结构一眼分清。
-- **左侧手绘文件树**：手绘线条文件夹搭配类别淡彩与右下角镂空角标（`api`、`assets`、`components`、`router`、`store`、`views` 等），兼具手绘松弛感与秒级定位能力。
+- 🎨 **Two Eye-Care Dark Color Themes**: **InkMist Dark** (inspired by JetBrains New UI × One Dark) and **InkMist Darcula** (classic warm Darcula), tuned for Vue, React, TypeScript, Java, Python, CSS/SCSS, and Terminal.
+- ✏️ **Original Hand-Drawn File Icons**: Built-in **InkMist Sketch** (soft pastel hand-drawn strokes) and **InkMist Sketch Mono** (pure monochrome line art adapting to dark & light themes), covering 103 languages, configs, and semantic folder corner badges.
+- 🌈 **Deep Tree & Code Navigation**: Active-level explorer vertical indent highlight, sticky parent folder headers, 6-level rainbow bracket pair guides, and one-click built-in configuration commands.
+- ⚡ **All-in-One Extension**: Color themes, file icon themes, and helper commands bundled in a single lightweight extension for VS Code and Cursor.
 
-![Vue 模板与手绘文件图标](assets/preview-template.jpg)
+## 📸 Preview
 
-### 2. TypeScript 类型系统与注释层次
-- `type` / `interface` / `defineProps` / `defineEmits` / `defineModel` 采用柔紫关键字 + 琥珀金类型标识，JSDoc 注释呈护眼**豆沙绿**，类型定义与业务代码层次分明。
+### 1. Vue `<template>` & Hand-Drawn File Icons
+- **Instant Tag Distinction**: Native HTML tags (`<section>`, `<header>`, `<button>`) appear in **coral**, Vue component tags (`<InkBadge>`, `<SketchCard>`, `<Transition>`) in **mint teal**, and directives (`v-model.trim`, `v-if`, `v-for`, `@click.stop.prevent`, `#header`) in **warm apricot / cyan**.
+- **Hand-Drawn Explorer Icons**: Organic sketchy folder outlines with soft category tints and masked corner badges (`api`, `assets`, `components`, `router`, `store`, `views`, etc.).
 
-![TypeScript 类型与 JSDoc 注释](assets/preview-script-ts.jpg)
+![Vue Template and Hand-Drawn Icons](assets/preview-template.jpg)
 
-### 3. 响应式逻辑、正则与计算属性高亮
-- `ref` / `reactive` / `computed` 函数调用为**晴空蓝**，对象键名与属性为**珊瑚红**，字符串与模板字面量为**抹茶绿**，正则与操作符为**清透青**，长时间阅读不刺眼。
+### 2. TypeScript Types & JSDoc Comments
+- `type`, `interface`, `defineProps`, `defineEmits`, and `defineModel` pair misty purple keywords with warm amber type identifiers, while JSDoc blocks glow in restful **sage green**.
 
-![Script 逻辑与语义高亮](assets/preview-script-logic.jpg)
+![TypeScript Types and JSDoc](assets/preview-script-ts.jpg)
 
-### 4. 6 级彩虹嵌套引导线与 SCSS 样式高亮
-- 多层嵌套括号自动呈现 **6 级彩虹括号与层级竖线**（当前作用域高亮），搭配顶部吸顶滚动上下文栏；`<style lang="scss" scoped>` 中 `$变量`、`@mixin`、`v-bind()` 与色值预览气泡清透协调。
+### 3. Reactive Logic, RegExp & Semantic Highlighting
+- `ref`, `reactive`, and `computed` calls stand out in **sky blue**, object keys/properties in **coral**, strings & template literals in **matcha green**, and regex/operators in **clear cyan**.
 
-![6 级彩虹引导线与 SCSS 样式](assets/preview-scss.jpg)
+![Script Logic Highlighting](assets/preview-script-logic.jpg)
 
-## 内置颜色主题变体
+### 4. 6-Level Rainbow Guides & SCSS Styling
+- Deeply nested brackets render **6-level rainbow vertical guides** with active-scope emphasis, alongside crisp SCSS `$variables`, `@mixin`, `v-bind()`, and inline color swatches.
 
-| 主题名 | 风格灵感 | 配色特点 |
+![Rainbow Guides and SCSS](assets/preview-scss.jpg)
+
+## 🎨 Included Color Themes
+
+| Theme Name | Inspiration | Palette Summary |
 | --- | --- | --- |
-| **InkMist Dark** | JetBrains Islands × One Dark | 深炭外框 `#22252d` + 暗蓝灰编辑区 `#292d36`，青绿 Vue 组件标签、珊瑚红对象属性与 HTML 标签、暖橙指令属性、抹茶绿字符串、雾紫关键字、天蓝函数 |
-| **InkMist Darcula** | 经典 IntelliJ Darcula | 暖深灰编辑区 `#2b2b2b` + 面板 `#3c3f41`，经典橙关键字、金黄函数、钢蓝数字、经典紫字段 |
+| **InkMist Dark** | JetBrains Islands × One Dark | Deep slate frame `#22252d` + soft dark editor `#292d36`, mint-teal Vue tags, coral properties & HTML tags, warm orange directives, matcha strings, misty purple keywords, sky-blue functions |
+| **InkMist Darcula** | Classic IntelliJ Darcula | Warm gray editor `#2b2b2b` + panels `#3c3f41`, classic orange keywords, golden functions, steel-blue numbers, purple fields |
 
-## 内置手绘极简文件图标（File Icon Themes）
+## ✏️ Included File Icon Themes
 
-插件同时集成手绘极简线条风格的文件图标主题（覆盖 103 种常见文件、开发语言、配置文件与语义文件夹）：
-
-| 图标主题名 | 风格特点 | 适用场景 |
+| Icon Theme Name | Style | Best For |
 | --- | --- | --- |
-| **InkMist Sketch** | 手绘极简线条 + 柔和淡彩点缀 | 配合 InkMist 深色主题，兼顾手绘松弛感与文件类型一眼辨识 |
-| **InkMist Sketch Mono** | 纯单色手绘极简线稿（自动适配深/浅背景） | 追求极简纯白/墨黑手绘线稿质感、统一视觉秩序 |
+| **InkMist Sketch** | Hand-drawn ink lines + soft pastel accents | Pairing with InkMist dark themes for quick file & folder scanning |
+| **InkMist Sketch Mono** | Pure monochrome hand-drawn line art (auto dark/light) | Minimalist uniform ink aesthetic on both dark and light UIs |
 
-### 启用图标主题
-1. 按 `Cmd + Shift + P`（Windows/Linux 为 `Ctrl + Shift + P`），输入并执行 **Preferences: File Icon Theme**。
-2. 选择 **InkMist Sketch** 或 **InkMist Sketch Mono** 即可立即生效。
-3. 如需二次微调图标颜色或补充文件映射，可编辑 [build-icons.mjs](scripts/build-icons.mjs) 后运行 `pnpm run build:icons`。
+### Activate File Icons
+1. Press `Cmd + Shift + P` (`Ctrl + Shift + P` on Windows/Linux) and run **Preferences: File Icon Theme**.
+2. Select **InkMist Sketch** or **InkMist Sketch Mono**.
+3. To customize colors or mappings, edit [build-icons.mjs](scripts/build-icons.mjs) and run `pnpm run build:icons`.
 
-## 安装方式
+## 📦 Installation
 
-### 方式 1：插件市场安装（发布后可用）
-1. 打开 VS Code / Cursor 左侧 **扩展（Extensions）** 面板。
-2. 搜索 `InkMist` 并点击 **安装**。
-3. 按 `Cmd + K` 再按 `Cmd + T`（Windows/Linux 为 `Ctrl + K` `Ctrl + T`），选择 **InkMist Dark** 或 **InkMist Darcula**。
+### Option 1: Download VSIX from GitHub Releases (Recommended)
+1. Go to the [**GitHub Releases**](https://github.com/Kavanio/InkMist/releases) page (or click **Releases** on the right/sidebar of this repository) and download the latest `inkmist-theme-*.vsix` asset.
+2. In VS Code / Cursor, open the **Extensions** view, click `...` in the top-right corner -> **Install from VSIX...**, and select the downloaded `.vsix` file.
 
-### 方式 2：使用 `.vsix` 安装包安装（本地自用 / GitHub Releases）
-1. 在项目根目录执行打包命令生成 `.vsix` 文件：
-   ```bash
-   pnpm run package
-   ```
-2. 在 VS Code 扩展面板右上角点击 `...` -> **从 VSIX 安装...**，选中生成的 `inkmist-theme-0.1.0.vsix`。
+### Option 2: Build VSIX Locally
+```bash
+pnpm run package
+```
+Then install the generated `inkmist-theme-0.1.0.vsix` via **Install from VSIX...**.
 
-## 推荐配合配置（一键应用文件树与 6 级彩虹竖线）
+## 🌈 Recommended Settings (One-Click Command)
 
-本插件已内置 **文件树所在层级竖线高亮 + 父目录吸顶条配色 + 代码区 6 级彩虹括号竖线**，并提供一键配置命令：
+InkMist includes built-in commands to configure optimal Explorer indentation, sticky folder headers, and 6-level rainbow guides:
 
-1. 按 `Cmd + Shift + P`（Windows/Linux 为 `Ctrl + Shift + P`）执行 **InkMist: 一键应用文件树与彩虹引导配置**。
-2. 在弹窗中选择其一：
-   - **原生优化（零额外扩展）**：自动配置 `workbench.tree.indent: 14`、常驻竖线、开启父目录吸顶（`workbench.tree.enableStickyScroll`）、禁用单目录折叠（`explorer.compactFolders: false`）以及 6 级彩虹括号竖线。
-   - **完整增强（左侧文件树 6 级彩虹竖线 + 微圆角行高亮）**：除原生配置外，同步写入 `custom-ui-style.stylesheet`，搭配轻量扩展 **Custom UI Style**（`subframe7536.custom-ui-style`）即可让左侧资源管理器每一层竖线呈现 6 色循环彩虹引导线（可随时运行 **InkMist: 恢复默认文件树与样式配置** 一键还原）。
+1. Press `Cmd + Shift + P` (`Ctrl + Shift + P` on Windows/Linux) and run **InkMist: 一键应用文件树与彩虹引导配置**.
+2. Choose one of the two modes:
+   - **Native Optimization (Zero Extra Extensions)**: Configures `workbench.tree.indent: 14`, always-visible indent guides, sticky scroll, `explorer.compactFolders: false`, and 6-level editor bracket pair guides.
+   - **Full Rainbow Explorer Guides**: Also merges 6-level rainbow Explorer indent guide CSS and rounded selection rows into `custom-ui-style.stylesheet` (works with **Custom UI Style** `subframe7536.custom-ui-style`). Run **InkMist: 恢复默认文件树与样式配置** anytime to revert.
 
-如需手动写入原生配置，也可复制以下片段到 `settings.json`：
+Manual `settings.json` snippet (native mode):
 
 ```json
 {
@@ -96,27 +99,24 @@
 }
 ```
 
-## 本地开发与实时预览
+## 🛠️ Local Development & Preview
 
-1. **推荐方式（最稳、不会闪退）**：在终端执行非调试预览命令，会自动弹出独立预览窗口并加载当前主题：
-   ```bash
-   pnpm run preview
-   ```
-   > 如本机第三方扩展冲突，可改用纯净模式 `pnpm run preview:clean`。
-2. **长期自用 + 真实项目预览（一次链接，永久生效）**：
-   ```bash
-   pnpm run link:local
-   ```
-   执行后在任意 VS Code 窗口按 `Cmd + Shift + P` 运行 `Developer: Reload Window`，即可在你的真实项目里直接选用 **InkMist Dark**（随时可用 `pnpm run unlink:local` 取消链接）。
-3. **如通过 VS Code 菜单预览**：请优先点击顶部菜单 **运行 (Run) -> 以非调试模式运行 (Start Without Debugging)**，避免调试器挂接扩展宿主进程时触发意外断连关窗。
-4. 在预览窗口里按 `Cmd + K` 再按 `Cmd + T`，可在 **InkMist Dark** 与 **InkMist Darcula** 之间实时切换对比；修改 `themes/` 下的 JSON 并保存，颜色会**实时更新**。
-5. 修改完成后运行格式校验：
-   ```bash
-   pnpm run validate
-   ```
+```bash
+# Open a stable standalone preview window
+pnpm run preview
 
-更多自定义调色、改名与开源发布步骤，请查看 [自定义调色指南](docs/CUSTOMIZE.md)。
+# Clean mode (disable other third-party extensions)
+pnpm run preview:clean
 
-## 开源协议
+# Symlink into ~/.vscode/extensions for daily live editing
+pnpm run link:local
 
-基于 [MIT License](LICENSE) 开源，欢迎 Fork、二次修改或提交 PR。
+# Validate all themes, icons, and extension entry point
+pnpm run validate
+```
+
+For palette customization and publishing details, see [docs/CUSTOMIZE.md](docs/CUSTOMIZE.md).
+
+## 📄 License
+
+Licensed under the [MIT License](LICENSE).

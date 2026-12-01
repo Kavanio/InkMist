@@ -3,5 +3,9 @@
   "editor.guides.bracketPairs": true,
   "editor.guides.bracketPairsHorizontal": false,
   "editor.guides.highlightActiveBracketPair": true,
-  "editor.guides.indentation": false
+  "editor.guides.indentation": false,
+  "workbench.tree.indent": 14,
+  "workbench.tree.renderIndentGuides": "always",
+  "workbench.tree.enableStickyScroll": true,
+  "explorer.compactFolders": false
 }

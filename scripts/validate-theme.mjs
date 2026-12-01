@@ -164,6 +164,15 @@ if (Array.isArray(iconThemes)) {
   }
 }
 
+if (pkg.main) {
+  const mainPath = path.join(rootDir, pkg.main);
+  if (!fs.existsSync(mainPath)) {
+    fail(`package.json -> main 入口文件不存在: ${pkg.main}`);
+  } else {
+    console.log(`[校验通过] 扩展命令入口 (${pkg.main})`);
+  }
+}
+
 if (!process.exitCode) {
   console.log('所有主题与图标文件校验通过，可以进行本地预览或打包发布。');
 }

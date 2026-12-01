@@ -39,9 +39,16 @@
    ```
 2. 在 VS Code 扩展面板右上角点击 `...` -> **从 VSIX 安装...**，选中生成的 `jetmist-theme-0.1.0.vsix`。
 
-## 推荐配合配置（开启 6 级彩虹层级竖线）
+## 推荐配合配置（一键应用文件树与 6 级彩虹竖线）
 
-本主题已内置 6 级彩虹括号与彩虹层级竖线配色，在 VS Code 的用户 `settings.json` 中加入以下配置即可获得完整的彩色层级竖线与当前层级高亮效果：
+本插件已内置 **文件树所在层级竖线高亮 + 父目录吸顶条配色 + 代码区 6 级彩虹括号竖线**，并提供一键配置命令：
+
+1. 按 `Cmd + Shift + P`（Windows/Linux 为 `Ctrl + Shift + P`）执行 **JetMist: 一键应用文件树与彩虹引导配置**。
+2. 在弹窗中选择其一：
+   - **原生优化（零额外扩展）**：自动配置 `workbench.tree.indent: 14`、常驻竖线、开启父目录吸顶（`workbench.tree.enableStickyScroll`）、禁用单目录折叠（`explorer.compactFolders: false`）以及 6 级彩虹括号竖线。
+   - **完整增强（左侧文件树 6 级彩虹竖线 + 微圆角行高亮）**：除原生配置外，同步写入 `custom-ui-style.stylesheet`，搭配轻量扩展 **Custom UI Style**（`subframe7536.custom-ui-style`）即可让左侧资源管理器每一层竖线呈现 6 色循环彩虹引导线（可随时运行 **JetMist: 恢复默认文件树与样式配置** 一键还原）。
+
+如需手动写入原生配置，也可复制以下片段到 `settings.json`：
 
 ```json
 {
@@ -49,7 +56,11 @@
   "editor.guides.bracketPairs": true,
   "editor.guides.bracketPairsHorizontal": false,
   "editor.guides.highlightActiveBracketPair": true,
-  "editor.guides.indentation": false
+  "editor.guides.indentation": false,
+  "workbench.tree.indent": 14,
+  "workbench.tree.renderIndentGuides": "always",
+  "workbench.tree.enableStickyScroll": true,
+  "explorer.compactFolders": false
 }
 ```
 

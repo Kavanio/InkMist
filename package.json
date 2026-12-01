@@ -5,6 +5,7 @@
   "version": "0.1.0",
   "publisher": "butvan",
   "license": "MIT",
+  "main": "./extension.js",
   "engines": {
     "vscode": "^1.80.0"
   },
@@ -59,6 +60,16 @@
         "id": "jetmist-sketch-mono-icons",
         "label": "JetMist Sketch Mono",
         "path": "./icons/jetmist-sketch-mono-icon-theme.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "jetmist.applyRecommendedSettings",
+        "title": "JetMist: 一键应用文件树与彩虹引导配置"
+      },
+      {
+        "command": "jetmist.resetRecommendedSettings",
+        "title": "JetMist: 恢复默认文件树与样式配置"
       }
     ]
   },

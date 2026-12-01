@@ -12,24 +12,28 @@ const iconsDir = path.join(rootDir, 'icons');
  */
 const PALETTES = {
   color: {
+    isColor: true,
     ink: '#dce3f0',
-    muted: '#95a1b8',
-    folder: '#9bb0d4',
+    muted: '#8691a8',
+    folder: '#c4b18e',
     accentBlue: '#6cb6ff',
-    accentGreen: '#a5d678',
+    accentIndigo: '#8fa8ff',
+    accentGreen: '#8fd973',
     accentTeal: '#5fd4b3',
     accentOrange: '#f0ab67',
     accentYellow: '#f2cd7e',
     accentCoral: '#f07178',
     accentPink: '#f08da8',
-    accentPurple: '#d48cff',
+    accentPurple: '#c792ff',
     accentCyan: '#73d6e6',
   },
   monoDark: {
+    isColor: false,
     ink: '#dce3ef',
     muted: '#9ba6bc',
     folder: '#cbd4e6',
     accentBlue: '#dce3ef',
+    accentIndigo: '#dce3ef',
     accentGreen: '#dce3ef',
     accentTeal: '#dce3ef',
     accentOrange: '#dce3ef',
@@ -40,10 +44,12 @@ const PALETTES = {
     accentCyan: '#dce3ef',
   },
   monoLight: {
+    isColor: false,
     ink: '#1e2128',
     muted: '#525a6b',
     folder: '#1e2128',
     accentBlue: '#1e2128',
+    accentIndigo: '#1e2128',
     accentGreen: '#1e2128',
     accentTeal: '#1e2128',
     accentOrange: '#1e2128',
@@ -76,77 +82,86 @@ function sketchPage(stroke, inner = '') {
 
 /**
  * 基于参考 SVG 的手绘文件夹（关闭态 / 展开叠层态）
- * 带有类型徽标时，通过 SVG mask 在右下角留出自然断口，保证徽标与文件夹不打架
+ * 带有类型徽标时，通过 SVG mask 在右下角留出自然断口，并配柔和淡彩填充增强分类辨识度
  */
-function sketchFolder(stroke, { open = false, badge = '' } = {}) {
+function sketchFolder(stroke, { open = false, badge = '', fill = 'none' } = {}) {
   const folderPath = open
     ? 'M22.9108 8.0727C22.8975 7.7095 22.8878 7.427 22.8878 7.1849C22.8878 5.0463 22.0396 4.1989 19.4946 4.1989C16.9497 4.1989 11.0119 5.8937 10.5878 2.8673C10.4285 1.7375 6.9417 2.0199 6.3465 2.0199C4.3108 2.0199 4.226 3.755 4.226 4.6024C4.1853 5.4095 4.1397 6.4586 4.1042 7.6288C4.015 10.5341 3.9843 14.085 4.226 15.8202C4.6501 18.8465 17.7983 17.9588 20.7673 17.5553C23.4204 17.1518 23.025 10.9376 22.9108 8.0727ZM4.1042 7.6288C10.2392 7.6288 22.59 7.7095 22.9108 8.0727M17.7732 21.5501C14.8042 21.9939 1.656 22.8413 1.2319 19.815C0.9902 18.0798 0.9559 10.4131 1.0447 7.5077'
     : 'M22.8967 9.8179C22.8809 9.4548 22.8696 9.0916 22.8696 8.8495C22.8696 6.4284 21.8855 5.46 18.9329 5.46C15.98 5.46 9.0908 7.3969 8.5985 4.0073C8.4137 2.7161 4.3685 3.0389 3.6776 3.0389C1.3159 3.0389 1.2174 4.9758 1.2174 5.9442C1.1702 6.8319 1.1173 8.0021 1.0758 9.3337C0.9729 12.6022 0.937 16.597 1.2174 18.5339C1.7093 21.9234 16.9646 20.955 20.4094 20.4708C23.4878 20.0672 23.029 13.0461 22.8967 9.8179ZM1.0758 9.3337C8.1942 9.3337 22.5242 9.4144 22.8967 9.8179';
 
   if (!badge) {
-    return `<path d="${folderPath}" stroke="${stroke}" stroke-width="1.28"/>`;
+    return `<path d="${folderPath}" stroke="${stroke}" stroke-width="1.32" fill="${fill}"/>`;
   }
 
   return `
   <defs>
     <mask id="m">
       <rect width="24" height="24" fill="white"/>
-      <circle cx="17.4" cy="16.9" r="6.35" fill="black"/>
+      <circle cx="17.1" cy="16.7" r="6.75" fill="black"/>
     </mask>
   </defs>
-  <path mask="url(#m)" d="${folderPath}" stroke="${stroke}" stroke-width="1.28"/>
+  <path mask="url(#m)" d="${folderPath}" stroke="${stroke}" stroke-width="1.32" fill="${fill}"/>
   ${badge}`;
 }
 
 /**
- * 参考图1布局：基于基础文件夹右下角叠加手绘风格类型徽标
+ * 参考图1布局：右下角放大加粗的手绘风格类型徽标（配淡彩微填充增强辨识度）
  */
 function folderCornerBadge(type, p) {
+  const tint = (c) => (p.isColor ? `${c}2e` : 'none');
+  const ink = p.ink;
+
   switch (type) {
     case 'src':
-      return `<path d="M15.4 14.3L12.6 16.9L15.4 19.5M19.4 14.3L22.2 16.9L19.4 19.5" stroke="${p.accentBlue}" stroke-width="1.28"/>`;
+      return `<path d="M14.7 13.7L11.4 16.8L14.7 19.9M19.5 13.7L22.8 16.8L19.5 19.9" stroke="${p.accentTeal}" stroke-width="1.5"/>`;
     case 'html':
-      return `<path d="M14.8 14.5L12.4 16.9L14.8 19.3M20 14.5L22.4 16.9L20 19.3M18.3 13.6L16.5 20.2" stroke="${p.accentOrange}" stroke-width="1.24"/>`;
+      return `<path d="M14.2 14L11.3 16.8L14.2 19.6M20 14L22.9 16.8L20 19.6M18 13.1L16.2 20.5" stroke="${p.accentCoral}" stroke-width="1.45"/>`;
     case 'components':
-      return `<path d="M12.9 13.2C14.7 13 15.9 13.1 16.6 13.3C16.8 14.7 16.7 15.8 16.5 16.7C14.8 16.9 13.6 16.8 12.9 16.6C12.7 15.2 12.8 14.1 12.9 13.2ZM18 17C19.8 16.8 21 16.9 21.7 17.1C21.9 18.5 21.8 19.6 21.6 20.5C19.9 20.7 18.7 20.6 18 20.4C17.8 19 17.9 17.9 18 17ZM18.4 12.8L21.5 12.8L21.4 15.7L18.3 15.7Z" stroke="${p.accentTeal}" stroke-width="1.18"/>`;
+      return `<path d="M12.1 12.6C14 12.4 15.4 12.5 16.2 12.7C16.4 14.3 16.3 15.6 16.1 16.6C14.2 16.8 12.9 16.7 12.1 16.5C11.9 14.9 12 13.6 12.1 12.6Z" stroke="${p.accentYellow}" stroke-width="1.38" fill="${tint(p.accentYellow)}"/><path d="M17.7 16.9C19.6 16.7 21 16.8 21.8 17C22 18.6 21.9 19.9 21.7 20.9C19.8 21.1 18.5 21 17.7 20.8C17.5 19.2 17.6 17.9 17.7 16.9Z" stroke="${p.accentYellow}" stroke-width="1.38" fill="${tint(p.accentYellow)}"/><path d="M18.1 12.2L21.7 12.2L21.6 15.6L18 15.6Z" stroke="${p.accentOrange}" stroke-width="1.38" fill="${tint(p.accentOrange)}"/>`;
     case 'views':
-      return `<path d="M12.6 13.1C15.8 12.8 19.2 12.9 22 13.2C22.3 15.6 22.2 18.4 21.9 20.5C18.9 20.8 15.6 20.8 12.7 20.5C12.4 18.3 12.4 15.5 12.6 13.1ZM12.8 15.4L21.8 15.4" stroke="${p.accentCoral}" stroke-width="1.2"/>`;
+      return `<path d="M11.6 12.7C15.2 12.3 19.2 12.4 22.3 12.8C22.6 15.6 22.5 18.8 22.2 21.1C18.8 21.4 15 21.4 11.7 21.1C11.4 18.6 11.4 15.4 11.6 12.7Z" stroke="${p.accentCoral}" stroke-width="1.4" fill="${tint(p.accentCoral)}"/><path d="M11.8 15.3L22.1 15.3" stroke="${p.accentCoral}" stroke-width="1.35"/><circle cx="17" cy="18.2" r="1.2" stroke="${ink}" stroke-width="1.25"/>`;
     case 'layout':
-      return `<path d="M12.6 13.1C15.8 12.8 19.2 12.9 22 13.2C22.3 15.6 22.2 18.4 21.9 20.5C18.9 20.8 15.6 20.8 12.7 20.5C12.4 18.3 12.4 15.5 12.6 13.1ZM12.8 15.4L21.8 15.4M16.1 15.5L16.1 20.5" stroke="${p.accentOrange}" stroke-width="1.2"/>`;
+      return `<path d="M11.6 12.7C15.2 12.3 19.2 12.4 22.3 12.8C22.6 15.6 22.5 18.8 22.2 21.1C18.8 21.4 15 21.4 11.7 21.1C11.4 18.6 11.4 15.4 11.6 12.7Z" stroke="${p.accentOrange}" stroke-width="1.4" fill="${tint(p.accentOrange)}"/><path d="M11.8 15.3L22.1 15.3M15.6 15.4L15.6 21.1" stroke="${p.accentOrange}" stroke-width="1.35"/>`;
     case 'api':
-      return `<circle cx="14.1" cy="17" r="1.25" stroke="${p.accentGreen}" stroke-width="1.2"/><circle cx="20.4" cy="14" r="1.25" stroke="${p.accentGreen}" stroke-width="1.2"/><circle cx="20.4" cy="19.9" r="1.25" stroke="${p.accentGreen}" stroke-width="1.2"/><path d="M15.3 16.4L19.1 14.5M15.3 17.6L19.1 19.4" stroke="${p.accentGreen}" stroke-width="1.18"/>`;
+      return `<circle cx="13.2" cy="16.9" r="1.5" stroke="${p.accentGreen}" stroke-width="1.4" fill="${tint(p.accentGreen)}"/><circle cx="20.6" cy="13.4" r="1.5" stroke="${p.accentGreen}" stroke-width="1.4" fill="${tint(p.accentGreen)}"/><circle cx="20.6" cy="20.4" r="1.5" stroke="${p.accentGreen}" stroke-width="1.4" fill="${tint(p.accentGreen)}"/><path d="M14.6 16.2L19.1 14.1M14.6 17.6L19.1 19.7" stroke="${p.accentGreen}" stroke-width="1.38"/>`;
     case 'public':
-      return `<circle cx="17.4" cy="15.2" r="1.45" stroke="${p.accentGreen}" stroke-width="1.2"/><path d="M14.7 20.8C14.7 18.9 15.9 18 17.4 18C18.9 18 20.1 18.9 20.1 20.8" stroke="${p.accentGreen}" stroke-width="1.2"/><circle cx="13.7" cy="14.2" r="1.05" stroke="${p.accentTeal}" stroke-width="1.12"/><path d="M11.8 18.1C11.9 16.8 12.7 16.3 13.7 16.3" stroke="${p.accentTeal}" stroke-width="1.12"/><circle cx="21.1" cy="14.2" r="1.05" stroke="${p.accentTeal}" stroke-width="1.12"/><path d="M23 18.1C22.9 16.8 22.1 16.3 21.1 16.3" stroke="${p.accentTeal}" stroke-width="1.12"/>`;
+      return `<circle cx="17.1" cy="14.9" r="1.7" stroke="${p.accentGreen}" stroke-width="1.38" fill="${tint(p.accentGreen)}"/><path d="M14 21.2C14 19 15.4 18 17.1 18C18.8 18 20.2 19 20.2 21.2" stroke="${p.accentGreen}" stroke-width="1.4"/><circle cx="12.9" cy="13.9" r="1.2" stroke="${p.accentTeal}" stroke-width="1.28"/><path d="M10.9 18.2C11 16.8 11.9 16.2 13 16.2" stroke="${p.accentTeal}" stroke-width="1.28"/><circle cx="21.3" cy="13.9" r="1.2" stroke="${p.accentTeal}" stroke-width="1.28"/><path d="M23.3 18.2C23.2 16.8 22.3 16.2 21.2 16.2" stroke="${p.accentTeal}" stroke-width="1.28"/>`;
     case 'utils':
-      return `<path d="M13.4 20.4L18.5 15.2M17.8 14.8C18.3 13.1 20.3 12.6 21.6 13.6L20 15.2L21.1 16.3L22.7 14.7C23.1 16.3 21.8 17.8 20.1 17.4" stroke="${p.accentOrange}" stroke-width="1.22"/>`;
+      return `<path d="M12.6 20.9L18.5 14.9M17.7 14.4C18.3 12.5 20.6 11.9 22.1 13.1L20.3 14.9L21.5 16.1L23.3 14.3C23.7 16.2 22.2 17.9 20.3 17.4" stroke="${p.accentOrange}" stroke-width="1.45"/>`;
     case 'lib':
-      return `<path d="M13.2 13.2L15.2 13.2L15.2 20.5L13.2 20.5Z M16.3 13.2L18.3 13.2L18.3 20.5L16.3 20.5Z M19.3 13.8L21.2 13.4L22.5 20.2L20.6 20.6Z" stroke="${p.accentPurple}" stroke-width="1.16"/>`;
+      return `<path d="M12.5 12.8L14.8 12.8L14.8 21.1L12.5 21.1Z" stroke="${p.accentPurple}" stroke-width="1.32" fill="${tint(p.accentPurple)}"/><path d="M16 12.8L18.3 12.8L18.3 21.1L16 21.1Z" stroke="${p.accentPink}" stroke-width="1.32" fill="${tint(p.accentPink)}"/><path d="M19.3 13.4L21.5 12.9L23 20.8L20.8 21.3Z" stroke="${p.accentBlue}" stroke-width="1.32" fill="${tint(p.accentBlue)}"/>`;
     case 'plugins':
-      return `<path d="M13.3 14.3L15.9 14.3C16 13 17.7 12.6 18.4 13.6C18.7 14 18.6 14.3 18.6 14.3L21 14.3L21 16.8C22.2 16.9 22.5 18.6 21.5 19.3C21.1 19.6 21 19.5 21 19.5L21 20.9L13.3 20.9Z" stroke="${p.accentOrange}" stroke-width="1.2"/>`;
+      return `<path d="M12.5 14.1L15.6 14.1C15.7 12.5 17.7 12.1 18.5 13.3C18.8 13.7 18.7 14.1 18.7 14.1L21.4 14.1L21.4 16.9C22.8 17 23.1 19 22 19.8C21.5 20.1 21.4 20 21.4 20L21.4 21.5L12.5 21.5Z" stroke="${p.accentOrange}" stroke-width="1.4" fill="${tint(p.accentOrange)}"/>`;
     case 'assets':
-      return `<path d="M12.6 13.1C15.8 12.8 19.2 12.9 22 13.2C22.3 15.6 22.2 18.4 21.9 20.5C18.9 20.8 15.6 20.8 12.7 20.5C12.4 18.3 12.4 15.5 12.6 13.1Z" stroke="${p.accentPink}" stroke-width="1.2"/><path d="M13.5 19.4L16.1 16.6L18.1 18.3L19.5 16.7L21.3 19.3" stroke="${p.accentPink}" stroke-width="1.18"/><circle cx="15.3" cy="15" r="0.8" stroke="${p.accentYellow}" stroke-width="1.1"/>`;
+      return `<path d="M11.6 12.7C15.2 12.3 19.2 12.4 22.3 12.8C22.6 15.6 22.5 18.8 22.2 21.1C18.8 21.4 15 21.4 11.7 21.1C11.4 18.6 11.4 15.4 11.6 12.7Z" stroke="${p.accentPink}" stroke-width="1.4" fill="${tint(p.accentPink)}"/><path d="M12.7 19.9L15.7 16.6L17.9 18.6L19.6 16.7L21.6 19.8" stroke="${p.accentPink}" stroke-width="1.38"/><circle cx="14.9" cy="15" r="0.95" stroke="${p.accentYellow}" stroke-width="1.25"/>`;
     case 'styles':
-      return `<path d="M12.7 18.9C14.3 14.1 16.2 14.1 17 17.1C17.8 20.1 19.7 20.1 21.9 15" stroke="${p.accentBlue}" stroke-width="1.28"/>`;
+      return `<path d="M11.8 19.3C13.7 13.6 15.9 13.6 16.8 17C17.8 20.5 20 20.5 22.5 14.6" stroke="${p.accentBlue}" stroke-width="1.52"/>`;
     case 'hooks':
-      return `<path d="M19.3 12.8C20.3 17.2 18.2 20.5 15.3 20C13.2 19.6 12.9 16.9 14.8 16.2" stroke="${p.accentCyan}" stroke-width="1.25"/>`;
+      return `<path d="M19.5 12.2C20.7 17.3 18.3 21.1 14.9 20.5C12.5 20 12.1 16.9 14.3 16.1" stroke="${p.accentCyan}" stroke-width="1.5"/>`;
     case 'store':
-      return `<path d="M13 13.6C13 12.6 14.6 12.4 17.4 12.4C20.2 12.4 21.8 12.6 21.8 13.6L21.7 15.2C21.7 16.1 20.2 16.3 17.4 16.3C14.6 16.3 13.1 16.1 13 15.2Z" stroke="${p.accentYellow}" stroke-width="1.18"/><path d="M13 17.9C13 16.9 14.6 16.7 17.4 16.7C20.2 16.7 21.8 16.9 21.8 17.9L21.7 19.5C21.7 20.4 20.2 20.6 17.4 20.6C14.6 20.6 13.1 20.4 13 19.5Z" stroke="${p.accentYellow}" stroke-width="1.18"/>`;
+      return `<path d="M12.1 13.2C12.1 12 14 11.8 17.1 11.8C20.2 11.8 22.1 12 22.1 13.2L22 15.1C22 16.2 20.2 16.4 17.1 16.4C14 16.4 12.2 16.2 12.1 15.1Z" stroke="${p.accentYellow}" stroke-width="1.38" fill="${tint(p.accentYellow)}"/><path d="M12.1 18.2C12.1 17 14 16.8 17.1 16.8C20.2 16.8 22.1 17 22.1 18.2L22 20.1C22 21.2 20.2 21.4 17.1 21.4C14 21.4 12.2 21.2 12.1 20.1Z" stroke="${p.accentYellow}" stroke-width="1.38" fill="${tint(p.accentYellow)}"/>`;
     case 'router':
-      return `<circle cx="13.9" cy="19.4" r="1.25" stroke="${p.accentTeal}" stroke-width="1.2"/><circle cx="20.7" cy="14.2" r="1.25" stroke="${p.accentCoral}" stroke-width="1.2"/><path d="M14.9 18.3C16 16.2 17.3 14.8 19.4 14.4" stroke="${p.accentTeal}" stroke-width="1.2"/>`;
+      return `<circle cx="13" cy="19.8" r="1.5" stroke="${p.accentTeal}" stroke-width="1.4" fill="${tint(p.accentTeal)}"/><circle cx="21" cy="13.8" r="1.5" stroke="${p.accentCoral}" stroke-width="1.4" fill="${tint(p.accentCoral)}"/><path d="M14.3 18.5C15.6 16.1 17.1 14.5 19.5 14" stroke="${p.accentTeal}" stroke-width="1.42"/>`;
     case 'test':
-      return `<path d="M15.4 13L19.4 13M16.3 13.2L13.8 19.5C15.6 20.5 19.2 20.5 21 19.5L18.5 13.2" stroke="${p.accentGreen}" stroke-width="1.2"/>`;
+      return `<path d="M14.8 12.4L19.6 12.4M15.9 12.6L13 19.9C15.1 21.1 19.3 21.1 21.4 19.9L18.5 12.6" stroke="${p.accentGreen}" stroke-width="1.42" fill="${tint(p.accentGreen)}"/>`;
     case 'docs':
-      return `<path d="M12.6 16.2C12.6 13.4 14.2 12.9 17.4 12.9C20.6 12.9 22.2 13.4 22.2 16.2C22.2 18.8 20.6 19.4 17.1 19.4L14.7 21.4L14.9 19.3C13.2 19 12.6 18.1 12.6 16.2Z" stroke="${p.accentBlue}" stroke-width="1.2"/>`;
+      return `<path d="M11.6 16.1C11.6 12.9 13.5 12.3 17.1 12.3C20.7 12.3 22.6 12.9 22.6 16.1C22.6 19.1 20.7 19.8 16.8 19.8L14 22L14.2 19.7C12.3 19.3 11.6 18.3 11.6 16.1Z" stroke="${p.accentBlue}" stroke-width="1.4" fill="${tint(p.accentBlue)}"/><path d="M15.1 15.2L19.1 15.2M15.1 17.4L17.9 17.4" stroke="${ink}" stroke-width="1.25"/>`;
+    case 'bin':
+      return `<path d="M11.6 12.9C15.2 12.5 19.2 12.6 22.3 13C22.6 15.7 22.5 18.7 22.2 20.9C18.8 21.2 15 21.2 11.7 20.9C11.4 18.6 11.4 15.5 11.6 12.9Z" stroke="${p.accentCoral}" stroke-width="1.4" fill="${tint(p.accentCoral)}"/><ellipse cx="15.1" cy="16.9" rx="1.2" ry="1.8" stroke="${ink}" stroke-width="1.25"/><path d="M18.9 15.2L18.9 18.7" stroke="${ink}" stroke-width="1.3"/>`;
     case 'scripts':
-      return `<path d="M12.6 13.3C15.8 13 19.2 13.1 22 13.4C22.3 15.8 22.2 18.4 21.9 20.4C18.9 20.7 15.6 20.7 12.7 20.4C12.4 18.3 12.4 15.7 12.6 13.3Z" stroke="${p.accentCoral}" stroke-width="1.2"/><path d="M14.4 15.3L16.3 16.8L14.4 18.3M17.5 18.5L20 18.5" stroke="${p.ink}" stroke-width="1.2"/>`;
+      return `<path d="M11.6 12.9C15.2 12.5 19.2 12.6 22.3 13C22.6 15.7 22.5 18.7 22.2 20.9C18.8 21.2 15 21.2 11.7 20.9C11.4 18.6 11.4 15.5 11.6 12.9Z" stroke="${p.accentOrange}" stroke-width="1.4" fill="${tint(p.accentOrange)}"/><path d="M13.8 15.1L16 16.9L13.8 18.7M17.3 18.9L20.1 18.9" stroke="${ink}" stroke-width="1.35"/>`;
     case 'config':
-      return `<circle cx="17.4" cy="16.9" r="2.1" stroke="${p.accentBlue}" stroke-width="1.2"/><path d="M17.4 12.9L17.4 14.6M17.4 19.2L17.4 20.9M13.4 16.9L15.1 16.9M19.7 16.9L21.4 16.9M14.6 14.1L15.8 15.3M19 18.5L20.2 19.7M20.2 14.1L19 15.3M15.8 18.5L14.6 19.7" stroke="${p.accentBlue}" stroke-width="1.18"/>`;
+      return `<circle cx="17.1" cy="16.9" r="2.35" stroke="${p.accentBlue}" stroke-width="1.42" fill="${tint(p.accentBlue)}"/><path d="M17.1 12.2L17.1 14.2M17.1 19.6L17.1 21.6M12.4 16.9L14.4 16.9M19.8 16.9L21.8 16.9M13.8 13.6L15.2 15M19 18.8L20.4 20.2M20.4 13.6L19 15M15.2 18.8L13.8 20.2" stroke="${p.accentBlue}" stroke-width="1.38"/>`;
+    case 'ide':
+      return `<path d="M11.6 12.7C15.2 12.3 19.2 12.4 22.3 12.8C22.6 15.6 22.5 18.8 22.2 21.1C18.8 21.4 15 21.4 11.7 21.1C11.4 18.6 11.4 15.4 11.6 12.7Z" stroke="${p.accentIndigo}" stroke-width="1.4" fill="${tint(p.accentIndigo)}"/><path d="M14.2 15.4L16.2 17L14.2 18.6M17.5 18.8L20 18.8" stroke="${ink}" stroke-width="1.3"/>`;
+    case 'github':
+      return `<circle cx="17.1" cy="16.9" r="4.6" stroke="${p.accentPurple}" stroke-width="1.4" fill="${tint(p.accentPurple)}"/><path d="M15.1 13.1L15.9 14.7C16.7 14.5 17.5 14.5 18.3 14.7L19.1 13.1" stroke="${p.accentPurple}" stroke-width="1.25"/><path d="M15.3 18.2C16.2 19.2 18 19.2 18.9 18.2" stroke="${ink}" stroke-width="1.25"/>`;
     case 'dist':
-      return `<path d="M13.4 14.9L17.4 12.8L21.4 14.9L21.3 19.2L17.4 21.3L13.5 19.2ZM13.6 15L17.4 17L21.2 15M17.4 17.1L17.4 21.2" stroke="${p.muted}" stroke-width="1.18"/>`;
+      return `<path d="M12.5 14.6L17.1 12.2L21.7 14.6L21.6 19.6L17.1 22L12.6 19.6Z" stroke="${p.muted}" stroke-width="1.38" fill="${tint(p.muted)}"/><path d="M12.7 14.7L17.1 17L21.5 14.7M17.1 17.1L17.1 21.9" stroke="${p.muted}" stroke-width="1.32"/>`;
     case 'node':
-      return `<path d="M17.4 12.6L21.3 14.8L21.2 19.2L17.4 21.4L13.6 19.2L13.5 14.8Z" stroke="${p.accentGreen}" stroke-width="1.22"/><circle cx="17.4" cy="17" r="1.1" stroke="${p.accentGreen}" stroke-width="1.15"/>`;
+      return `<path d="M17.1 12L21.6 14.5L21.5 19.5L17.1 22L12.7 19.5L12.6 14.5Z" stroke="${p.accentGreen}" stroke-width="1.42" fill="${tint(p.accentGreen)}"/><circle cx="17.1" cy="17" r="1.4" stroke="${p.accentGreen}" stroke-width="1.3"/>`;
     case 'git':
-      return `<circle cx="15" cy="14" r="1.15" stroke="${p.accentCoral}" stroke-width="1.18"/><circle cx="15" cy="19.6" r="1.15" stroke="${p.accentCoral}" stroke-width="1.18"/><circle cx="20.4" cy="16.2" r="1.15" stroke="${p.accentCoral}" stroke-width="1.18"/><path d="M15 15.2L15 18.4M16.2 14.3C18 14.5 18.9 15 19.5 15.5" stroke="${p.accentCoral}" stroke-width="1.15"/>`;
+      return `<circle cx="14.3" cy="13.7" r="1.35" stroke="${p.accentCoral}" stroke-width="1.38" fill="${tint(p.accentCoral)}"/><circle cx="14.3" cy="20.1" r="1.35" stroke="${p.accentCoral}" stroke-width="1.38" fill="${tint(p.accentCoral)}"/><circle cx="20.5" cy="16.2" r="1.35" stroke="${p.accentCoral}" stroke-width="1.38" fill="${tint(p.accentCoral)}"/><path d="M14.3 15.1L14.3 18.7M15.7 14C17.8 14.3 18.8 14.9 19.5 15.5" stroke="${p.accentCoral}" stroke-width="1.35"/>`;
     default:
       return '';
   }
@@ -172,10 +187,22 @@ function buildIconSvgs(p) {
     ),
 
     // 基础文件夹 & 根文件夹统一使用两款参考基础文件夹
-    folder: sketchFolder(p.folder, { open: false }),
-    'folder-open': sketchFolder(p.folder, { open: true }),
-    'folder-root': sketchFolder(p.ink, { open: false }),
-    'folder-root-open': sketchFolder(p.ink, { open: true }),
+    folder: sketchFolder(p.folder, {
+      open: false,
+      fill: p.isColor ? `${p.folder}20` : 'none',
+    }),
+    'folder-open': sketchFolder(p.folder, {
+      open: true,
+      fill: p.isColor ? `${p.folder}20` : 'none',
+    }),
+    'folder-root': sketchFolder(p.ink, {
+      open: false,
+      fill: p.isColor ? `${p.ink}18` : 'none',
+    }),
+    'folder-root-open': sketchFolder(p.ink, {
+      open: true,
+      fill: p.isColor ? `${p.ink}18` : 'none',
+    }),
 
     // 前端 & Web（基于第 3 个参考 SVG 的舒展曲线笔触）
     html: `
@@ -361,39 +388,45 @@ function buildIconSvgs(p) {
     ),
   };
 
-  // 语义化文件夹：统一采用参考基础文件夹骨架，在右下角叠加手绘徽标
+  // 语义化文件夹：按类别赋予柔和色相与淡彩填充 + 右下角大号手绘徽标，一眼区分各类目录
   const folderTypes = [
-    ['src', p.folder],
-    ['html', p.folder],
-    ['components', p.folder],
-    ['views', p.folder],
-    ['layout', p.folder],
-    ['api', p.folder],
-    ['public', p.folder],
-    ['utils', p.folder],
-    ['lib', p.folder],
-    ['plugins', p.folder],
-    ['assets', p.folder],
-    ['styles', p.folder],
-    ['hooks', p.folder],
-    ['store', p.folder],
-    ['router', p.folder],
-    ['test', p.folder],
-    ['docs', p.folder],
-    ['scripts', p.folder],
-    ['config', p.folder],
+    ['src', p.accentTeal],
+    ['html', p.accentCoral],
+    ['components', p.accentYellow],
+    ['views', p.accentCoral],
+    ['layout', p.accentOrange],
+    ['api', p.accentGreen],
+    ['public', p.accentGreen],
+    ['utils', p.accentOrange],
+    ['lib', p.accentPurple],
+    ['plugins', p.accentOrange],
+    ['assets', p.accentPink],
+    ['styles', p.accentBlue],
+    ['hooks', p.accentCyan],
+    ['store', p.accentYellow],
+    ['router', p.accentTeal],
+    ['test', p.accentGreen],
+    ['docs', p.accentBlue],
+    ['bin', p.accentCoral],
+    ['scripts', p.accentOrange],
+    ['config', p.accentBlue],
+    ['ide', p.accentIndigo],
+    ['github', p.accentPurple],
     ['dist', p.muted],
-    ['node', p.folder],
-    ['git', p.folder],
+    ['node', p.accentGreen],
+    ['git', p.accentCoral],
   ];
 
   for (const [name, stroke] of folderTypes) {
+    const fill = p.isColor ? `${stroke}22` : 'none';
     icons[`folder-${name}`] = sketchFolder(stroke, {
       open: false,
+      fill,
       badge: folderCornerBadge(name, p),
     });
     icons[`folder-${name}-open`] = sketchFolder(stroke, {
       open: true,
+      fill,
       badge: folderCornerBadge(name, p),
     });
   }
@@ -425,8 +458,11 @@ function buildThemeManifest(svgPrefix, lightSvgPrefix = null) {
     'folder-router', 'folder-router-open',
     'folder-test', 'folder-test-open',
     'folder-docs', 'folder-docs-open',
+    'folder-bin', 'folder-bin-open',
     'folder-scripts', 'folder-scripts-open',
     'folder-config', 'folder-config-open',
+    'folder-ide', 'folder-ide-open',
+    'folder-github', 'folder-github-open',
     'folder-dist', 'folder-dist-open',
     'folder-node', 'folder-node-open',
     'folder-git', 'folder-git-open',
@@ -512,13 +548,13 @@ function buildThemeManifest(svgPrefix, lightSvgPrefix = null) {
       documentation: `folder-docs${suffix}`,
       scripts: `folder-scripts${suffix}`,
       script: `folder-scripts${suffix}`,
-      bin: `folder-scripts${suffix}`,
+      bin: `folder-bin${suffix}`,
       tools: `folder-scripts${suffix}`,
       config: `folder-config${suffix}`,
       configs: `folder-config${suffix}`,
-      '.vscode': `folder-config${suffix}`,
-      '.idea': `folder-config${suffix}`,
-      '.github': `folder-config${suffix}`,
+      '.vscode': `folder-ide${suffix}`,
+      '.idea': `folder-ide${suffix}`,
+      '.github': `folder-github${suffix}`,
       dist: `folder-dist${suffix}`,
       build: `folder-dist${suffix}`,
       out: `folder-dist${suffix}`,
@@ -590,13 +626,13 @@ function buildThemeManifest(svgPrefix, lightSvgPrefix = null) {
       documentation: `folder-docs-open${suffix}`,
       scripts: `folder-scripts-open${suffix}`,
       script: `folder-scripts-open${suffix}`,
-      bin: `folder-scripts-open${suffix}`,
+      bin: `folder-bin-open${suffix}`,
       tools: `folder-scripts-open${suffix}`,
       config: `folder-config-open${suffix}`,
       configs: `folder-config-open${suffix}`,
-      '.vscode': `folder-config-open${suffix}`,
-      '.idea': `folder-config-open${suffix}`,
-      '.github': `folder-config-open${suffix}`,
+      '.vscode': `folder-ide-open${suffix}`,
+      '.idea': `folder-ide-open${suffix}`,
+      '.github': `folder-github-open${suffix}`,
       dist: `folder-dist-open${suffix}`,
       build: `folder-dist-open${suffix}`,
       out: `folder-dist-open${suffix}`,

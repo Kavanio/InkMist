@@ -124,6 +124,12 @@
     "folder-docs-open": {
       "iconPath": "./sketch/folder-docs-open.svg"
     },
+    "folder-bin": {
+      "iconPath": "./sketch/folder-bin.svg"
+    },
+    "folder-bin-open": {
+      "iconPath": "./sketch/folder-bin-open.svg"
+    },
     "folder-scripts": {
       "iconPath": "./sketch/folder-scripts.svg"
     },
@@ -135,6 +141,18 @@
     },
     "folder-config-open": {
       "iconPath": "./sketch/folder-config-open.svg"
+    },
+    "folder-ide": {
+      "iconPath": "./sketch/folder-ide.svg"
+    },
+    "folder-ide-open": {
+      "iconPath": "./sketch/folder-ide-open.svg"
+    },
+    "folder-github": {
+      "iconPath": "./sketch/folder-github.svg"
+    },
+    "folder-github-open": {
+      "iconPath": "./sketch/folder-github-open.svg"
     },
     "folder-dist": {
       "iconPath": "./sketch/folder-dist.svg"
@@ -359,13 +377,13 @@
     "documentation": "folder-docs",
     "scripts": "folder-scripts",
     "script": "folder-scripts",
-    "bin": "folder-scripts",
+    "bin": "folder-bin",
     "tools": "folder-scripts",
     "config": "folder-config",
     "configs": "folder-config",
-    ".vscode": "folder-config",
-    ".idea": "folder-config",
-    ".github": "folder-config",
+    ".vscode": "folder-ide",
+    ".idea": "folder-ide",
+    ".github": "folder-github",
     "dist": "folder-dist",
     "build": "folder-dist",
     "out": "folder-dist",
@@ -437,13 +455,13 @@
     "documentation": "folder-docs-open",
     "scripts": "folder-scripts-open",
     "script": "folder-scripts-open",
-    "bin": "folder-scripts-open",
+    "bin": "folder-bin-open",
     "tools": "folder-scripts-open",
     "config": "folder-config-open",
     "configs": "folder-config-open",
-    ".vscode": "folder-config-open",
-    ".idea": "folder-config-open",
-    ".github": "folder-config-open",
+    ".vscode": "folder-ide-open",
+    ".idea": "folder-ide-open",
+    ".github": "folder-github-open",
     "dist": "folder-dist-open",
     "build": "folder-dist-open",
     "out": "folder-dist-open",

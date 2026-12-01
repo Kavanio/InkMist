@@ -247,6 +247,18 @@
     "folder-docs-open-light": {
       "iconPath": "./sketch-mono-light/folder-docs-open.svg"
     },
+    "folder-bin": {
+      "iconPath": "./sketch-mono-dark/folder-bin.svg"
+    },
+    "folder-bin-light": {
+      "iconPath": "./sketch-mono-light/folder-bin.svg"
+    },
+    "folder-bin-open": {
+      "iconPath": "./sketch-mono-dark/folder-bin-open.svg"
+    },
+    "folder-bin-open-light": {
+      "iconPath": "./sketch-mono-light/folder-bin-open.svg"
+    },
     "folder-scripts": {
       "iconPath": "./sketch-mono-dark/folder-scripts.svg"
     },
@@ -270,6 +282,30 @@
     },
     "folder-config-open-light": {
       "iconPath": "./sketch-mono-light/folder-config-open.svg"
+    },
+    "folder-ide": {
+      "iconPath": "./sketch-mono-dark/folder-ide.svg"
+    },
+    "folder-ide-light": {
+      "iconPath": "./sketch-mono-light/folder-ide.svg"
+    },
+    "folder-ide-open": {
+      "iconPath": "./sketch-mono-dark/folder-ide-open.svg"
+    },
+    "folder-ide-open-light": {
+      "iconPath": "./sketch-mono-light/folder-ide-open.svg"
+    },
+    "folder-github": {
+      "iconPath": "./sketch-mono-dark/folder-github.svg"
+    },
+    "folder-github-light": {
+      "iconPath": "./sketch-mono-light/folder-github.svg"
+    },
+    "folder-github-open": {
+      "iconPath": "./sketch-mono-dark/folder-github-open.svg"
+    },
+    "folder-github-open-light": {
+      "iconPath": "./sketch-mono-light/folder-github-open.svg"
     },
     "folder-dist": {
       "iconPath": "./sketch-mono-dark/folder-dist.svg"
@@ -650,13 +686,13 @@
     "documentation": "folder-docs",
     "scripts": "folder-scripts",
     "script": "folder-scripts",
-    "bin": "folder-scripts",
+    "bin": "folder-bin",
     "tools": "folder-scripts",
     "config": "folder-config",
     "configs": "folder-config",
-    ".vscode": "folder-config",
-    ".idea": "folder-config",
-    ".github": "folder-config",
+    ".vscode": "folder-ide",
+    ".idea": "folder-ide",
+    ".github": "folder-github",
     "dist": "folder-dist",
     "build": "folder-dist",
     "out": "folder-dist",
@@ -728,13 +764,13 @@
     "documentation": "folder-docs-open",
     "scripts": "folder-scripts-open",
     "script": "folder-scripts-open",
-    "bin": "folder-scripts-open",
+    "bin": "folder-bin-open",
     "tools": "folder-scripts-open",
     "config": "folder-config-open",
     "configs": "folder-config-open",
-    ".vscode": "folder-config-open",
-    ".idea": "folder-config-open",
-    ".github": "folder-config-open",
+    ".vscode": "folder-ide-open",
+    ".idea": "folder-ide-open",
+    ".github": "folder-github-open",
     "dist": "folder-dist-open",
     "build": "folder-dist-open",
     "out": "folder-dist-open",
@@ -1009,13 +1045,13 @@
       "documentation": "folder-docs-light",
       "scripts": "folder-scripts-light",
       "script": "folder-scripts-light",
-      "bin": "folder-scripts-light",
+      "bin": "folder-bin-light",
       "tools": "folder-scripts-light",
       "config": "folder-config-light",
       "configs": "folder-config-light",
-      ".vscode": "folder-config-light",
-      ".idea": "folder-config-light",
-      ".github": "folder-config-light",
+      ".vscode": "folder-ide-light",
+      ".idea": "folder-ide-light",
+      ".github": "folder-github-light",
       "dist": "folder-dist-light",
       "build": "folder-dist-light",
       "out": "folder-dist-light",
@@ -1087,13 +1123,13 @@
       "documentation": "folder-docs-open-light",
       "scripts": "folder-scripts-open-light",
       "script": "folder-scripts-open-light",
-      "bin": "folder-scripts-open-light",
+      "bin": "folder-bin-open-light",
       "tools": "folder-scripts-open-light",
       "config": "folder-config-open-light",
       "configs": "folder-config-open-light",
-      ".vscode": "folder-config-open-light",
-      ".idea": "folder-config-open-light",
-      ".github": "folder-config-open-light",
+      ".vscode": "folder-ide-open-light",
+      ".idea": "folder-ide-open-light",
+      ".github": "folder-github-open-light",
       "dist": "folder-dist-open-light",
       "build": "folder-dist-open-light",
       "out": "folder-dist-open-light",
